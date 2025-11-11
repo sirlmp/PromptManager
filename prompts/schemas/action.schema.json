@@ -1,0 +1,10 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["id","description","examples"],
+  "properties":{
+    "id":{"type":"string","pattern":"^ACT_[A-Z]+_[A-Z]+_[A-Z0-9_]+$"},
+    "description":{"type":"string"},
+    "examples":{"type":"array","items":{"type":"string"}}
+  }
+}

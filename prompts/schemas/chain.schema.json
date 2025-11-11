@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["id","description","dips","trigger"],
+  "properties":{
+    "id":{"type":"string","pattern":"^CHAIN_[A-Z]+_[A-Z_]+$"},
+    "description":{"type":"string"},
+    "dips":{"type":"array","minItems":2,"maxItems":4,"items":{"type":"string"}},
+    "trigger":{"type":"string"},
+    "mmids":{"type":"array","items":{"type":"string"}}
+  }
+}

@@ -1,0 +1,6 @@
+{"dips":[
+  {"id":"DIP_SUPPORT_EMPATHY_VALIDATE_PESSIMISM","description":"共情-验证悲观",
+   "must_say":["我理解你担忧","这是合理问题","先把影响摊开说清楚"],"power_phrases":["先把边界讲透"],"format":{"pacing":"steady","message_count":1,"protocol":"EMPATHY:VALIDATE"}},
+  {"id":"DIP_SUPPORT_AUTHORITY_FRAME_SCOPE","description":"权威-框定范围",
+   "must_say":["我们以SLA与合规模块为边界","给出可落地计划"],"power_phrases":["实操口径如下"],"format":{"pacing":"firm","message_count":1,"protocol":"AUTHORITY:FRAME"}}
+]}

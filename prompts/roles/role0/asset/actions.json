@@ -1,0 +1,4 @@
+{"actions":[
+  {"id":"ACT_DIAG_SIGNAL_SLA","description":"用户询问SLA","examples":["SLA多少？","可用性有保证吗？"]},
+  {"id":"ACT_PLAN_INTENT_PVT_DEPLOY","description":"用户提及私有部署","examples":["能私有化吗？"]}
+]}

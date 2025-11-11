@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.checkpoints/
+.env
+.DS_Store
+temp
+legacy
+test/result/
+test/usecase/

@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["id","description","trigger","chain"],
+  "properties":{
+    "id":{"type":"string","pattern":"^PLAY_[A-Z]+_[A-Z_]+$"},
+    "description":{"type":"string"},
+    "trigger":{"type":"object","required":["actions"],"properties":{
+      "actions":{"type":"array","items":{"type":"string"}},
+      "requires":{"type":"array","items":{"type":"string"}},
+      "blocks":{"type":"array","items":{"type":"string"}}
+    }},
+    "chain":{"type":"string"}
+  }
+}

@@ -1,0 +1,3 @@
+{"milestones":[
+  {"id":"MILE_DIAG_CORE_METRICS_COLLECTED","description":"三指标收齐","criteria":[{"indicator":"age","evidence":"有年龄"},{"indicator":"hardness","evidence":"有硬度"},{"indicator":"duration","evidence":"有时长"}]}
+]}

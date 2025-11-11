@@ -1,0 +1,6 @@
+{"stages":[
+  {"id":"DIAG","name":"诊断"},
+  {"id":"VALUE","name":"价值构建"},
+  {"id":"PLAN","name":"方案计划"},
+  {"id":"SUPPORT","name":"异议/风险"}
+]}

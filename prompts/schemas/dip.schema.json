@@ -1,0 +1,14 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["id","description","must_say","power_phrases","format"],
+  "properties":{
+    "id":{"type":"string","pattern":"^DIP_[A-Z]+_[A-Z:_]+$"},
+    "description":{"type":"string"},
+    "must_say":{"type":"array","minItems":3,"maxItems":6,"items":{"type":"string"}},
+    "power_phrases":{"type":"array","minItems":1,"maxItems":3,"items":{"type":"string"}},
+    "format":{"type":"object","required":["pacing","message_count","protocol"],
+      "properties":{"pacing":{"type":"string"},"message_count":{"type":"integer","minimum":1,"maximum":3},"protocol":{"type":"string"}}},
+    "context_adaptation":{"type":"object","additionalProperties":true}
+  }
+}

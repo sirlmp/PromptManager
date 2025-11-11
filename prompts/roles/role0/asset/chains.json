@@ -1,0 +1,5 @@
+{"chains":[
+  {"id":"CHAIN_SUPPORT_PESSIMISM_ARC","description":"ARC弧光式：共情→权威→希望/证据→微承诺",
+   "dips":["DIP_SUPPORT_EMPATHY_VALIDATE_PESSIMISM","DIP_SUPPORT_AUTHORITY_FRAME_SCOPE"],
+   "trigger":"用户表现出悲观/质疑","mmids":[]}
+]}

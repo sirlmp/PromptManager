@@ -1,0 +1,11 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object",
+  "required":["id","description","criteria"],
+  "properties":{
+    "id":{"type":"string","pattern":"^MILE_[A-Z]+_[A-Z0-9_]+$"},
+    "description":{"type":"string"},
+    "criteria":{"type":"array","items":{"type":"object","required":["indicator","evidence"],
+      "properties":{"indicator":{"type":"string"},"evidence":{"type":"string"}}}}
+  }
+}

@@ -1,0 +1,33 @@
+id: ae3.v1
+node: ae3
+description: "ae3 manifest"
+inherit_shared_protocols:
+  - _shared_protocols/system_core_data_protocol.md
+  - _shared_protocols/temporal_protocol.md
+sections:
+  - file: 1_identity.md
+  - file: 2_mission.md
+  - file: 3_boundaries.md
+  - file: 4_methodology.md
+  - file: 5_io_contract.md
+  - file: 6_quality_checklist.md
+  - file: 7_activation.md
+protocols: []
+variables:
+  required:
+    - role_identity
+    - products_services
+    - ops_config
+    - lifecycle_map
+    - milestones
+  optional:
+    - event_mapping_rules_md
+    - actions_catalog
+    - chains_catalog
+    - dips_catalog
+    - playbooks
+    - cust_perception
+    - proactive_engagement
+style:
+  temperature: 0.2
+  max_tokens: 700

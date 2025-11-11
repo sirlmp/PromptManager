@@ -1,0 +1,5 @@
+{"playbooks":[
+  {"id":"PLAY_SUPPORT_PESSIMISM","description":"悲观情绪应对",
+   "trigger":{"actions":["ACT_DIAG_SIGNAL_SLA"],"requires":[],"blocks":[]},
+   "chain":"CHAIN_SUPPORT_PESSIMISM_ARC"}
+]}
