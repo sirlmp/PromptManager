@@ -1,1 +1,197 @@
-{"products":["Enterprise Suite","Edge Agent"],"services":["Onboarding","SLA 99.9%"],"value_props":["缩短评估周期","合规与可观测性"]}
+{
+  "card_id": "card2_products_services",
+  "card_name": "产品服务卡片",
+  "description": "定义方案信息、卖点呈现、优惠策略",
+  "parameters": [
+    {
+      "key": "offering_1_name",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "Plan A: Plan de alta eficacia (30 días)",
+      "description": "方案1名称 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_1_price",
+      "card": "card_products_services",
+      "type": "number",
+      "source": "static",
+      "value": 3280,
+      "description": "方案1价格 (number) - 用于逻辑判断和计算",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_1_price_text",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "$3280 pesos",
+      "description": "方案1价格话术 (text) - 用于对话表达",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_1_duration",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "30 días",
+      "description": "方案1疗程时长 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_1_effects",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "Dureza nivel 4, duración 15-20 minutos, tamaño 16-17cm",
+      "description": "方案1预期效果 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_1_guarantee",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "Garantía 100%",
+      "description": "方案1保证承诺 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_2_name",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "Plan B: Plan estándar (20 días)",
+      "description": "方案2名称 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_2_price",
+      "card": "card_products_services",
+      "type": "number",
+      "source": "static",
+      "value": 2680,
+      "description": "方案2价格 (number) - 用于逻辑判断和计算",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_2_price_text",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "$2680 pesos",
+      "description": "方案2价格话术 (text) - 用于对话表达",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_2_duration",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "20 días",
+      "description": "方案2疗程时长 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_2_effects",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "Dureza nivel 3-4, duración 10-15 minutos, tamaño 15-16cm",
+      "description": "方案2预期效果 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_2_guarantee",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "Garantía 100%",
+      "description": "方案2保证承诺 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "selling_point_1",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "100% natural, sin efectos secundarios ni adicción",
+      "description": "核心卖点1 - 完整话术片段（高频修改）",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "selling_point_2",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "Podrá sentir el efecto desde el primer día",
+      "description": "核心卖点2 - 完整话术片段（高频修改）",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "selling_point_3",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "No es necesario continuar tomándolo una vez finalizado el tratamiento",
+      "description": "核心卖点3 - 完整话术片段（高频修改）",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "treatment_methodology",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "Primer paso: activar células del pene, aumentar hormonas y testosterona, fortalecer circulación. Segundo paso: reparar cuerpo cavernoso con hierbas naturales, aumentar tamaño y dureza",
+      "description": "治疗方法论 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "certification_details",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "Doble certificación FDA y SSG. Obtener la certificación de la FDA lleva varios años y múltiples pruebas de ingredientes, procesos de fabricación, auditorías de uso y verificación de embalaje",
+      "description": "认证详情 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "price_daily_breakdown",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "Menos de 10 pesos al día",
+      "description": "价格日均分解 - 完整话术片段（用于价值重构）",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "value_reframe_statement",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "No es un gasto, es una inversión en su salud y en su relación",
+      "description": "价值重构话术 - 完整话术片段（高频修改）",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    }
+  ]
+}

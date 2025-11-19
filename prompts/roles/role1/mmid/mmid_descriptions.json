@@ -1,0 +1,58 @@
+{
+  "I_YS_RZ_03": {
+    "name": "性功能障碍聊天截图",
+    "description": "WhatsApp聊天截图，用于诊断阶段获取患者性功能障碍相关信息，包含患者提问、医生诊断和医生提问",
+    "category": "YS",
+    "type": "RZ",
+    "file_name": "I_YS_RZ_03.png"
+  },
+  "I_YW_FK_01": {
+    "name": "阳痿客户反馈",
+    "description": "阳痿治疗客户真实反馈截图，展示用户服药第十天后勃起硬度、粗度明显改善，并附有阴茎勃起图片。用于价值锚定阶段，建立信任，展示治疗效果。",
+    "category": "YW",
+    "type": "FK",
+    "file_name": "I_YW_FK_01.png"
+  },
+  "I_YW_FK_02": {
+    "name": "阳痿客户反馈",
+    "description": "阳痿治疗客户真实反馈截图，包含客户自述的用药效果和伴侣满意度，以及一张阴茎勃起图片，用于价值锚定阶段建立信任和展示真实治疗效果。",
+    "category": "YW",
+    "type": "FK",
+    "file_name": "I_YW_FK_02.png"
+  },
+  "I_DD_XG_01": {
+    "name": "短小效果案例",
+    "description": "多张男性生殖器图片，用于价值锚定阶段展示短小问题的治疗效果，对比治疗前后显著改善。",
+    "category": "DD",
+    "type": "XG",
+    "file_name": "I_DD_XG_01.png"
+  },
+  "I_CP_RZ_02": {
+    "name": "产品检测报告",
+    "description": "产品检测报告，用于价值锚定阶段，建立产品的安全性和可信度，展示产品名称、检测编号、日期、地址和相关产品图片等信息。",
+    "category": "CP",
+    "type": "RZ",
+    "file_name": "I_CP_RZ_02.jpg"
+  },
+  "I_CP_IMG_02": {
+    "name": "男性产品包装",
+    "description": "男性增强产品外包装展示图，用于方案呈现阶段展示产品实物，包含包装设计、品牌名称、产品特性、净重及宣传口号等信息。",
+    "category": "CP",
+    "type": "IMG",
+    "file_name": "I_CP_IMG_02.jpg"
+  },
+  "I_CP_YC_02": {
+    "name": "牛鞭药材",
+    "description": "产品牛鞭药材展示，用于价值锚定阶段说明产品成分和天然属性，展示牛鞭的原始形态。",
+    "category": "CP",
+    "type": "YC",
+    "file_name": "I_CP_YC_02.png"
+  },
+  "I_YW_XG_02": {
+    "name": "短小增大增粗对比图",
+    "description": "男性勃起前后阴茎尺寸对比图，用于诊断阶段辅助用户理解阴茎短小的视觉呈现，包含放松和勃起状态下的阴茎大小。",
+    "category": "YW",
+    "type": "XG",
+    "file_name": "I_YW_XG_02.jpg"
+  }
+}

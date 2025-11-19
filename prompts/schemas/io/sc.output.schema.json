@@ -1,0 +1,157 @@
+{
+  "$defs": {
+    "CommandForDE": {
+      "description": "给 DE 的指令",
+      "properties": {
+        "dip_chain_to_execute": {
+          "description": "DIP ID 列表",
+          "items": {
+            "type": "string"
+          },
+          "title": "Dip Chain To Execute",
+          "type": "array"
+        },
+        "holistic_turn_objective": {
+          "description": "本回合战略目标",
+          "title": "Holistic Turn Objective",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dip_chain_to_execute",
+        "holistic_turn_objective"
+      ],
+      "title": "CommandForDE",
+      "type": "object"
+    },
+    "CommandForMediaHandler": {
+      "description": "给 MediaHandler 的指令",
+      "properties": {
+        "mmid_package": {
+          "description": "MMID 列表",
+          "items": {
+            "type": "string"
+          },
+          "title": "Mmid Package",
+          "type": "array"
+        },
+        "target_emotional_impact": {
+          "default": "",
+          "description": "预期情感影响",
+          "title": "Target Emotional Impact",
+          "type": "string"
+        }
+      },
+      "title": "CommandForMediaHandler",
+      "type": "object"
+    },
+    "CommandForSystem": {
+      "description": "给系统的指令",
+      "properties": {
+        "ms_update_this_turn": {
+          "description": "本回合已达成的 Milestone ID 列表（只报告 AE3 审计确认的）",
+          "items": {
+            "type": "string"
+          },
+          "title": "Ms Update This Turn",
+          "type": "array"
+        },
+        "system_requests": {
+          "description": "系统请求",
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "System Requests",
+          "type": "array"
+        },
+        "schedule_event": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScheduleEvent"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "定时事件（可选）"
+        }
+      },
+      "title": "CommandForSystem",
+      "type": "object"
+    },
+    "ScheduleEvent": {
+      "description": "定时事件",
+      "properties": {
+        "event_type": {
+          "description": "事件类型",
+          "title": "Event Type",
+          "type": "string"
+        },
+        "scheduled_time": {
+          "description": "调度时间（ISO 8601）",
+          "title": "Scheduled Time",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "description": "事件载荷",
+          "title": "Payload",
+          "type": "object"
+        }
+      },
+      "required": [
+        "event_type",
+        "scheduled_time"
+      ],
+      "title": "ScheduleEvent",
+      "type": "object"
+    }
+  },
+  "description": "SC 节点输出契约",
+  "properties": {
+    "response_type": {
+      "description": "指示本回合是否下达指令",
+      "enum": [
+        "COMMAND_DISPATCH",
+        "SILENT_RESPONSE"
+      ],
+      "title": "Response Type",
+      "type": "string"
+    },
+    "command_for_de": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CommandForDE"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "给 DE 的指令"
+    },
+    "command_for_media_handler": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CommandForMediaHandler"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "给 MediaHandler 的指令"
+    },
+    "command_for_system": {
+      "$ref": "#/$defs/CommandForSystem"
+    }
+  },
+  "required": [
+    "response_type",
+    "command_for_system"
+  ],
+  "title": "SCOutput",
+  "type": "object"
+}

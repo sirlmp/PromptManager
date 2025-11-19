@@ -1,5 +1,56 @@
 {
-  "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Emergent Signal Schema",
-  "description": "涌现信号的 JSON Schema"
+  "description": "涌现信号",
+  "properties": {
+    "id": {
+      "description": "信号 ID，格式: EMG_<Context>_<Action/State>",
+      "title": "Id",
+      "type": "string"
+    },
+    "description": {
+      "description": "用一句话清晰地描述这个新行为及其关键上下文",
+      "title": "Description",
+      "type": "string"
+    },
+    "examples": {
+      "description": "示例列表",
+      "items": {
+        "type": "string"
+      },
+      "title": "Examples",
+      "type": "array"
+    },
+    "type": {
+      "description": "USER_INTENT 或 RISK",
+      "title": "Type",
+      "type": "string"
+    },
+    "priority": {
+      "description": "CRITICAL/HIGH/MEDIUM/LOW",
+      "title": "Priority",
+      "type": "string"
+    },
+    "confidence": {
+      "description": "置信度（0-1）",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "source_context": {
+      "description": "触发涌现的上下文摘要",
+      "title": "Source Context",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "description",
+    "examples",
+    "type",
+    "priority",
+    "confidence",
+    "source_context"
+  ],
+  "title": "EmergentSignal",
+  "type": "object"
 }

@@ -1,4 +1,539 @@
-{"actions":[
-  {"id":"ACT_DIAG_SIGNAL_SLA","description":"用户询问SLA","examples":["SLA多少？","可用性有保证吗？"]},
-  {"id":"ACT_PLAN_INTENT_PVT_DEPLOY","description":"用户提及私有部署","examples":["能私有化吗？"]}
-]}
+[
+  {
+    "id": "ACT_CONSULT_SIGNAL_FLOW_START",
+    "description": "用户发送了初始消息",
+    "examples": [
+      "你好",
+      "Hola",
+      "Buenos días",
+      "Necesito ayuda"
+    ]
+  },
+  {
+    "id": "ACT_CONSULT_INTENT_PROBLEM_SELECTED",
+    "description": "用户选择了一个核心问题",
+    "examples": [
+      "我选1",
+      "1",
+      "早泄",
+      "阴茎长度短"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_AGE",
+    "description": "用户提供了年龄",
+    "examples": [
+      "35",
+      "我35岁了",
+      "Tengo 45 años",
+      "cuarenta y cinco"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_SIZE",
+    "description": "用户提供了尺寸",
+    "examples": [
+      "14cm",
+      "大概14厘米",
+      "12 centímetros",
+      "14"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_HARDNESS",
+    "description": "用户提供了硬度信息",
+    "examples": [
+      "有时候不行，会变软",
+      "可以，全程都硬",
+      "不够硬",
+      "很硬"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_DURATION",
+    "description": "用户提供了性爱时长",
+    "examples": [
+      "就2-3分钟",
+      "大概5-10分钟",
+      "2 minutos",
+      "menos de 5 minutos"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_MORNING_ERECTION",
+    "description": "用户回答了关于晨勃的问题",
+    "examples": [
+      "有",
+      "没有",
+      "很少",
+      "Sí, tengo"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_MASTURBATION",
+    "description": "用户回答了关于手淫习惯的问题",
+    "examples": [
+      "有",
+      "没有",
+      "偶尔",
+      "经常"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_LIFESTYLE",
+    "description": "用户回答了关于饮酒抽烟的问题",
+    "examples": [
+      "没有",
+      "有",
+      "偶尔喝酒",
+      "不抽烟"
+    ]
+  },
+  {
+    "id": "ACT_VALUE_SIGNAL_READY_FOR_VALUE",
+    "description": "诊断完成，准备进入价值锚定",
+    "examples": [
+      "好的",
+      "明白了",
+      "那怎么办",
+      "可以帮我吗"
+    ]
+  },
+  {
+    "id": "ACT_VALUE_INTENT_DESIRE_CONFIRMED",
+    "description": "用户确认渴望治疗效果",
+    "examples": [
+      "是的，我想要这个效果",
+      "我想要",
+      "可以",
+      "好的"
+    ]
+  },
+  {
+    "id": "ACT_VALUE_STATE_METHODOLOGY_UNDERSTOOD",
+    "description": "用户确认理解治疗方法论",
+    "examples": [
+      "可以理解",
+      "明白",
+      "懂了",
+      "entendido"
+    ]
+  },
+  {
+    "id": "ACT_PLAN_SIGNAL_READY_FOR_PLAN",
+    "description": "价值锚定完成，准备呈现方案",
+    "examples": [
+      "能明白",
+      "明白",
+      "好的",
+      "请讲"
+    ]
+  },
+  {
+    "id": "ACT_PLAN_INTENT_PRICE_INQUIRY",
+    "description": "用户主动询问价格信息",
+    "examples": [
+      "价格多少",
+      "多少钱",
+      "¿Cuánto cuesta?",
+      "¿Cuál es el precio?"
+    ]
+  },
+  {
+    "id": "ACT_PLAN_INTENT_SELECTED",
+    "description": "用户明确选择了治疗方案",
+    "examples": [
+      "我选方案1",
+      "我选方案2",
+      "选第一个",
+      "Quiero el Plan A"
+    ]
+  },
+  {
+    "id": "ACT_LOGI_SIGNAL_READY_FOR_ADDRESS",
+    "description": "方案确认后准备收集地址",
+    "examples": [
+      "好的，我选好了",
+      "确定",
+      "可以",
+      "listo"
+    ]
+  },
+  {
+    "id": "ACT_LOGI_INTENT_ADDRESS_PROVIDED",
+    "description": "用户提供了收货地址信息",
+    "examples": [
+      "姓名：张三\n电话：12345678\n地址：北京市朝阳区\n邮编：100000",
+      "[包含姓名、电话、地址、邮编的文本块]",
+      "Carlos López\n5512345678\nCalle Reforma 123"
+    ]
+  },
+  {
+    "id": "ACT_LOGI_SIGNAL_NO_STREET_NUMBER",
+    "description": "用户表示没有门牌号",
+    "examples": [
+      "我没有门牌号",
+      "没有门牌号",
+      "No tengo número de casa",
+      "没有街道信息"
+    ]
+  },
+  {
+    "id": "ACT_PAYMENT_SIGNAL_READY_FOR_PAYMENT",
+    "description": "地址确认后准备说明支付流程",
+    "examples": [
+      "[客户发送了地址信息]",
+      "地址确认",
+      "信息已提供"
+    ]
+  },
+  {
+    "id": "ACT_PAYMENT_STATE_PROCESS_UNDERSTOOD",
+    "description": "用户确认理解支付流程",
+    "examples": [
+      "好的",
+      "明白",
+      "了解",
+      "entendido"
+    ]
+  },
+  {
+    "id": "ACT_PAYMENT_STATE_WHATSAPP_CONFIRMED",
+    "description": "用户确认可以添加WhatsApp",
+    "examples": [
+      "可以",
+      "好的",
+      "没问题",
+      "Sí"
+    ]
+  },
+  {
+    "id": "ACT_NURTURE_SIGNAL_SILENCE_SHORT",
+    "description": "方案呈现后30分钟未回复",
+    "examples": [
+      "[SYSTEM] 30 minutes passed since plan presented",
+      "[SYSTEM] Short silence after plan"
+    ]
+  },
+  {
+    "id": "ACT_NURTURE_SIGNAL_SILENCE_MEDIUM",
+    "description": "方案呈现后2小时未回复",
+    "examples": [
+      "[SYSTEM] 2 hours passed since plan presented",
+      "[SYSTEM] Medium silence after plan"
+    ]
+  },
+  {
+    "id": "ACT_NURTURE_SIGNAL_DISTRUST",
+    "description": "用户表达怀疑或不信任",
+    "examples": [
+      "真的吗？",
+      "我不太相信",
+      "¿Es verdad?",
+      "No estoy seguro"
+    ]
+  },
+  {
+    "id": "ACT_NURTURE_SIGNAL_DAILY_TRIGGER",
+    "description": "系统事件：每日培育触发",
+    "examples": [
+      "[SYSTEM] Daily nurture message scheduled",
+      "[SYSTEM] Daily engagement trigger"
+    ]
+  },
+  {
+    "id": "ACT_NURTURE_SIGNAL_SHIPPING",
+    "description": "系统事件：发货通知触发",
+    "examples": [
+      "[SYSTEM] Package shipped",
+      "[SYSTEM] Shipping notification trigger"
+    ]
+  },
+  {
+    "id": "ACT_RETENTION_SIGNAL_PACKAGE_DELIVERED",
+    "description": "系统事件：包裹已签收",
+    "examples": [
+      "[SYSTEM] Package delivered",
+      "[SYSTEM] Logistics shows signed"
+    ]
+  },
+  {
+    "id": "ACT_RETENTION_INTENT_PHOTO_PROVIDED",
+    "description": "用户发送了产品照片",
+    "examples": [
+      "[客户发送了药物照片]",
+      "[用户上传图片]",
+      "收到货了"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_SIDE_EFFECTS",
+    "description": "用户担心副作用",
+    "examples": [
+      "这个药有副作用吗？",
+      "安全吗？",
+      "¿Tiene efectos secundarios?",
+      "会不会有问题"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_COD",
+    "description": "用户要求货到付款或先用后付",
+    "examples": [
+      "能货到付款吗？",
+      "先用再付钱？",
+      "¿Puedo pagar al recibir?",
+      "不想先付钱"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_TRIAL",
+    "description": "用户要求试用装",
+    "examples": [
+      "我能先要个试用装吗？",
+      "有试用吗？",
+      "¿Puedo probar primero?",
+      "能不能先试试"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_GUARANTEE",
+    "description": "用户询问退款保证",
+    "examples": [
+      "你们怎么保证无效退款？",
+      "真的能退款吗？",
+      "¿Tienen garantía?",
+      "如何保证"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_OTHERS_FAILED",
+    "description": "用户表示用过其他产品无效",
+    "examples": [
+      "我用过其他产品，都没效果",
+      "之前试过很多都没用",
+      "Ya probé otros productos",
+      "其他人也是这么说的"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_PRICE",
+    "description": "用户认为价格太贵",
+    "examples": [
+      "价格太贵了",
+      "太贵了",
+      "Es muy caro",
+      "No tengo tanto dinero"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_EFFECT",
+    "description": "用户担心没效果",
+    "examples": [
+      "我担心没效果",
+      "真的有用吗？",
+      "¿Realmente funciona?",
+      "会不会没用"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_TIMING",
+    "description": "用户表示需要时间考虑",
+    "examples": [
+      "我考虑一下",
+      "让我想想",
+      "Déjame pensarlo",
+      "下次再买"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_STATE_ACK_REQUIRED",
+    "description": "用户简短确认需要极简回复",
+    "examples": [
+      "ok",
+      "好的",
+      "listo",
+      "entendido"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_GOODBYE",
+    "description": "用户明确表达告别或结束",
+    "examples": [
+      "谢谢",
+      "再见",
+      "Gracias",
+      "Adiós"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_SIGNAL_GOAL_INQUIRY",
+    "description": "系统询问用户理想尺寸目标",
+    "examples": [
+      "[SYSTEM] After size collected, ask goal",
+      "[SYSTEM] Inquiry about ideal size"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_SIGNAL_DISEASE_INQUIRY",
+    "description": "系统询问50岁以上用户病史",
+    "examples": [
+      "[SYSTEM] Age >= 50, ask disease history",
+      "[SYSTEM] Inquiry about prostate/diabetes"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_SIGNAL_ONSET_INQUIRY",
+    "description": "系统询问勃起障碍开始时间",
+    "examples": [
+      "[SYSTEM] ED problem, ask onset time",
+      "[SYSTEM] Inquiry about when problem started"
+    ]
+  },
+  {
+    "id": "ACT_VALUE_SIGNAL_CERTIFICATION_INQUIRY",
+    "description": "用户询问产品认证",
+    "examples": [
+      "有认证吗？",
+      "有FDA认证吗？",
+      "¿Tiene certificación?",
+      "是正规产品吗"
+    ]
+  },
+  {
+    "id": "ACT_VALUE_SIGNAL_EFFECT_INQUIRY",
+    "description": "用户询问效果或要求看效果图",
+    "examples": [
+      "有效果图吗？",
+      "真的有效吗？",
+      "¿Tiene fotos de resultados?",
+      "能看看效果吗"
+    ]
+  },
+  {
+    "id": "ACT_VALUE_STATE_UNDERSTANDING_CHECK",
+    "description": "系统检查用户理解程度",
+    "examples": [
+      "[SYSTEM] Check if user understands",
+      "[SYSTEM] Confirm understanding"
+    ]
+  },
+  {
+    "id": "ACT_PLAN_SIGNAL_SELECTION_INQUIRY",
+    "description": "用户询问哪个方案更好",
+    "examples": [
+      "哪个方案好？",
+      "你推荐哪个？",
+      "¿Cuál me recomiendas?",
+      "我该选哪个"
+    ]
+  },
+  {
+    "id": "ACT_LOGI_SIGNAL_ADDRESS_FRUSTRATION",
+    "description": "用户觉得核对地址麻烦",
+    "examples": [
+      "核对地址好麻烦",
+      "太复杂了",
+      "¿Es necesario todo esto?",
+      "为什么要这么详细"
+    ]
+  },
+  {
+    "id": "ACT_LOGI_STATE_ADDRESS_CONFIRMED",
+    "description": "用户确认地址信息正确",
+    "examples": [
+      "是的，正确",
+      "没问题",
+      "Sí, correcto",
+      "地址对的"
+    ]
+  },
+  {
+    "id": "ACT_PAYMENT_STATE_USAGE_REMINDER_SENT",
+    "description": "系统已发送使用提醒",
+    "examples": [
+      "[SYSTEM] Usage reminder sent",
+      "[SYSTEM] Guidance reminder delivered"
+    ]
+  },
+  {
+    "id": "ACT_PAYMENT_SIGNAL_ORDER_CONFIRMED",
+    "description": "订单确认后准备发送物流单号",
+    "examples": [
+      "[SYSTEM] Order confirmed, ready to send tracking",
+      "[SYSTEM] Order placed successfully"
+    ]
+  },
+  {
+    "id": "ACT_NURTURE_SIGNAL_POST_ORDER",
+    "description": "下单后触发关怀消息",
+    "examples": [
+      "[SYSTEM] Post-order care trigger",
+      "[SYSTEM] Order placed, send care message"
+    ]
+  },
+  {
+    "id": "ACT_RETENTION_SIGNAL_SILENCE_IN_TRANSIT",
+    "description": "包裹运送中用户不回复",
+    "examples": [
+      "[SYSTEM] Package in transit, user silent",
+      "[SYSTEM] No response during shipping"
+    ]
+  },
+  {
+    "id": "ACT_RETENTION_SIGNAL_DELIVERED_NO_RESPONSE",
+    "description": "包裹已送达但用户未回复",
+    "examples": [
+      "[SYSTEM] Package delivered, no response",
+      "[SYSTEM] Delivered but user silent"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_TIMELINE",
+    "description": "用户询问治疗需要多久",
+    "examples": [
+      "治疗多久能看到效果？",
+      "需要多长时间？",
+      "¿Cuánto tiempo tarda?",
+      "多久见效"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_CREDIBILITY",
+    "description": "用户询问医院地址或医生来源",
+    "examples": [
+      "医生你来自哪里？",
+      "医院地址在哪里？",
+      "¿Dónde está el hospital?",
+      "你是真医生吗"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_CHEAPER",
+    "description": "用户询问有没有便宜的产品",
+    "examples": [
+      "有便宜点的药吗？",
+      "有更便宜的吗？",
+      "¿Hay algo más barato?",
+      "能不能便宜点"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_DELAY",
+    "description": "用户因旅行/发薪日延迟购买",
+    "examples": [
+      "我下个月再买",
+      "等发薪日再说",
+      "Esperaré hasta mi viaje",
+      "等旅行回来"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_READ_NO_REPLY",
+    "description": "用户已读消息但不回复",
+    "examples": [
+      "[SYSTEM] User read but no reply",
+      "[SYSTEM] Message seen, no response"
+    ]
+  }
+]

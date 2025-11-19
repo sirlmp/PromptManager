@@ -1,0 +1,18 @@
+{
+  "description": "DE 节点输出契约",
+  "properties": {
+    "content_foreign": {
+      "description": "1-4 条西班牙语消息，纯对话内容，无内部思考或标记，可直接发送给用户",
+      "items": {
+        "type": "string"
+      },
+      "title": "Content Foreign",
+      "type": "array"
+    }
+  },
+  "required": [
+    "content_foreign"
+  ],
+  "title": "DEOutput",
+  "type": "object"
+}

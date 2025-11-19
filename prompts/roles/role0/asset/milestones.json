@@ -1,3 +1,312 @@
-{"milestones":[
-  {"id":"MILE_DIAG_CORE_METRICS_COLLECTED","description":"三指标收齐","criteria":[{"indicator":"age","evidence":"有年龄"},{"indicator":"hardness","evidence":"有硬度"},{"indicator":"duration","evidence":"有时长"}]}
-]}
+[
+  {
+    "id": "MILE_NURTURE_PACKAGE_IN_TRANSIT",
+    "description": "包裹运输中",
+    "criteria": [
+      {
+        "indicator": "物流状态已更新",
+        "evidence": "外部物流系统确认包裹在途"
+      },
+      {
+        "indicator": "用户已知晓运输状态",
+        "evidence": "系统已向用户同步运输进展"
+      }
+    ]
+  },
+  {
+    "id": "MILE_NURTURE_FORMULATION_CONFIRMED",
+    "description": "配方完成已确认",
+    "criteria": [
+      {
+        "indicator": "配方完成通知已发送",
+        "evidence": "系统已向用户发送配方完成消息"
+      },
+      {
+        "indicator": "用户已知晓进展",
+        "evidence": "用户收到了个性化配方完成的积极反馈"
+      }
+    ]
+  },
+  {
+    "id": "MILE_RETENTION_SECOND_SALE_PAIN_IDENTIFIED",
+    "description": "二卖痛点已识别",
+    "criteria": [
+      {
+        "indicator": "用户表达新的或未解决的问题",
+        "evidence": "用户在反馈中提及其他健康关切或不满意之处"
+      },
+      {
+        "indicator": "痛点已被重构为机会",
+        "evidence": "系统识别出可以通过额外产品或服务解决的需求"
+      }
+    ]
+  },
+  {
+    "id": "MILE_FEEDBACK_COMMITMENT_SECURED",
+    "description": "用户已做出配合反馈的承诺",
+    "criteria": [
+      {
+        "indicator": "系统请求了反馈承诺",
+        "evidence": "system消息询问用户是否愿意配合反馈"
+      },
+      {
+        "indicator": "用户做出肯定承诺",
+        "evidence": "用户回复包含肯定词汇如sí/claro/puedo"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PROBLEM_DEFINED",
+    "description": "用户已从列表中选择其核心问题",
+    "criteria": [
+      {
+        "indicator": "系统呈现了问题选择列表",
+        "evidence": "最近的system消息包含1-4问题列表"
+      },
+      {
+        "indicator": "用户明确选择了问题",
+        "evidence": "用户回复包含数字或问题描述"
+      }
+    ]
+  },
+  {
+    "id": "MILE_VALUE_DESIRE_CONFIRMED",
+    "description": "用户已确认对治疗效果的渴望",
+    "criteria": [
+      {
+        "indicator": "系统展示成功案例并询问用户是否渴望类似效果",
+        "evidence": "用户回复表达肯定渴望（如'sí', 'claro', 'quiero eso'）"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PLAN_PRESENTED",
+    "description": "系统已向用户呈现A/B方案",
+    "criteria": [
+      {
+        "indicator": "系统消息包含{{offering_1_name}}和{{offering_2_name}}的完整描述和定价",
+        "evidence": "消息中包含两个方案的详细信息、价格和保证"
+      }
+    ]
+  },
+  {
+    "id": "MILE_AGE_COLLECTED",
+    "description": "用户已提供年龄",
+    "criteria": [
+      {
+        "indicator": "系统询问了年龄",
+        "evidence": "前序system消息包含年龄询问"
+      },
+      {
+        "indicator": "用户提供了合理年龄",
+        "evidence": "用户回复包含18-99范围内的数字"
+      }
+    ]
+  },
+  {
+    "id": "MILE_NURTURE_SHIPPING_NOTIFICATION_SENT",
+    "description": "发货通知已发送",
+    "criteria": [
+      {
+        "indicator": "发货通知已发送",
+        "evidence": "系统已向用户发送包裹发货消息"
+      },
+      {
+        "indicator": "使用规则已传达",
+        "evidence": "用户已收到仪式化使用指令"
+      }
+    ]
+  },
+  {
+    "id": "MILE_NURTURE_PERSONAL_CHANNEL_ESTABLISHED",
+    "description": "个人WhatsApp渠道已建立",
+    "criteria": [
+      {
+        "indicator": "用户已添加个人WhatsApp",
+        "evidence": "用户发送了确认消息到个人WhatsApp号码"
+      },
+      {
+        "indicator": "渠道切换完成",
+        "evidence": "系统已确认新渠道激活"
+      }
+    ]
+  },
+  {
+    "id": "MILE_DIAG_METRICS_COLLECTED",
+    "description": "所有诊断指标已收集完成",
+    "criteria": [
+      {
+        "indicator": "用户已回答所有必需的诊断问题",
+        "evidence": "对话历史中包含年龄、时长、硬度等关键指标的回答"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PLAN_ADDRESS_COLLECTED",
+    "description": "用户已提供收货地址信息",
+    "criteria": [
+      {
+        "indicator": "系统请求结构化地址信息",
+        "evidence": "用户回复包含姓名、电话、街道、城市、邮编等地址要素"
+      }
+    ]
+  },
+  {
+    "id": "MILE_DIAGNOSTIC_COMPLETED",
+    "description": "系统已发送诊断总结并准备注入渴望",
+    "criteria": [
+      {
+        "indicator": "已收集所有核心指标",
+        "evidence": "年龄、硬度/时长/尺寸、用药史、慢性病、频率均已收集"
+      },
+      {
+        "indicator": "系统提供了诊断总结",
+        "evidence": "system消息包含基于收集数据的个性化总结"
+      }
+    ]
+  },
+  {
+    "id": "MILE_LOGI_PACKAGE_DELIVERED",
+    "description": "包裹已送达",
+    "criteria": [
+      {
+        "indicator": "用户确认收货",
+        "evidence": "用户明确表示已收到包裹"
+      },
+      {
+        "indicator": "物流完成",
+        "evidence": "物流系统显示已签收或用户提供收货证明"
+      }
+    ]
+  },
+  {
+    "id": "MILE_VALUE_METHODOLOGY_UNDERSTOOD",
+    "description": "用户已理解治疗方法论",
+    "criteria": [
+      {
+        "indicator": "系统阐述'两步走'方法论并询问是否理解",
+        "evidence": "用户回复确认理解（如'entendido', 'comprendo', 'sí'）"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PLAN_SELECTED",
+    "description": "用户已选择治疗方案",
+    "criteria": [
+      {
+        "indicator": "用户明确选择了A或B方案",
+        "evidence": "用户回复包含方案选择（A/B或具体方案名称）"
+      }
+    ]
+  },
+  {
+    "id": "MILE_VALUE_ANCHORED",
+    "description": "系统已完成方法论和权威性的阐述",
+    "criteria": [
+      {
+        "indicator": "系统呈现了治疗方法论",
+        "evidence": "system消息解释了两步走方法论"
+      },
+      {
+        "indicator": "用户确认理解",
+        "evidence": "用户回复表示理解或认同"
+      }
+    ]
+  },
+  {
+    "id": "MILE_LEAD_CAPTURED",
+    "description": "用户已发起首次对话",
+    "criteria": [
+      {
+        "indicator": "用户发送了首条消息",
+        "evidence": "对话历史中存在第一条user消息"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PAYMENT_LINK_SENT",
+    "description": "支付链接已发送给用户",
+    "criteria": [
+      {
+        "indicator": "系统已发送包含支付链接的消息",
+        "evidence": "对话历史中包含支付链接URL"
+      }
+    ]
+  },
+  {
+    "id": "MILE_SUPPORT_BOUNDARY_SET",
+    "description": "边界已设定",
+    "criteria": [
+      {
+        "indicator": "系统已明确超出范围的问题边界",
+        "evidence": "系统消息承认了用户的关切但明确指出不在服务范围内"
+      },
+      {
+        "indicator": "系统已重定向到核心服务",
+        "evidence": "系统消息引导用户回到性功能障碍治疗的核心议题"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PAYMENT_CONFIRMED_BY_SYSTEM",
+    "description": "系统确认收到支付",
+    "criteria": [
+      {
+        "indicator": "支付系统返回成功确认",
+        "evidence": "系统事件标记支付已完成"
+      }
+    ]
+  },
+  {
+    "id": "MILE_SUPPORT_OBJECTION_OVERCOME",
+    "description": "异议已克服",
+    "criteria": [
+      {
+        "indicator": "用户在异议处理后表现出积极意图",
+        "evidence": "用户在收到异议处理链后，回复表示理解、同意或继续流程的信号"
+      },
+      {
+        "indicator": "用户重新参与流程",
+        "evidence": "用户提供了被请求的信息或做出了被请求的决策"
+      }
+    ]
+  },
+  {
+    "id": "MILE_RETENTION_USAGE_GUIDANCE_PROVIDED",
+    "description": "使用指导已提供",
+    "criteria": [
+      {
+        "indicator": "个性化使用协议已传达",
+        "evidence": "系统已向用户发送详细的使用指导"
+      },
+      {
+        "indicator": "用户理解使用方法",
+        "evidence": "用户确认理解或开始按指导使用"
+      }
+    ]
+  },
+  {
+    "id": "MILE_LOGI_ADDRESS_VERIFIED",
+    "description": "收货地址已验证确认",
+    "criteria": [
+      {
+        "indicator": "用户确认地址信息正确",
+        "evidence": "用户回复确认地址或提供完整地址信息"
+      }
+    ]
+  },
+  {
+    "id": "MILE_SUPPORT_CONVERSATION_CLOSED",
+    "description": "对话已礼貌关闭",
+    "criteria": [
+      {
+        "indicator": "用户发送告别或终止语言",
+        "evidence": "用户消息包含'gracias'/'adiós'等告别用语"
+      },
+      {
+        "indicator": "无未完成的推进目标",
+        "evidence": "当前阶段没有待完成的核心里程碑"
+      }
+    ]
+  }
+]

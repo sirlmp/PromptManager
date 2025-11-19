@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "InteractionHistory": {
+      "description": "交互历史",
+      "properties": {
+        "objections_raised": {
+          "description": "提出的异议列表",
+          "items": {
+            "type": "string"
+          },
+          "title": "Objections Raised",
+          "type": "array"
+        },
+        "questions_asked": {
+          "description": "提出的问题列表",
+          "items": {
+            "type": "string"
+          },
+          "title": "Questions Asked",
+          "type": "array"
+        }
+      },
+      "title": "InteractionHistory",
+      "type": "object"
+    },
+    "PersonalMetrics": {
+      "description": "个人指标",
+      "properties": {
+        "age": {
+          "default": 0,
+          "description": "年龄（岁）",
+          "title": "Age",
+          "type": "integer"
+        },
+        "duration_minutes": {
+          "default": 0,
+          "description": "持续时长（分钟）",
+          "title": "Duration Minutes",
+          "type": "integer"
+        },
+        "size_cm": {
+          "default": 0,
+          "description": "当前尺寸（厘米）",
+          "title": "Size Cm",
+          "type": "integer"
+        },
+        "hardness_level": {
+          "default": 0,
+          "description": "硬度等级（1-4）",
+          "maximum": 4,
+          "minimum": 0,
+          "title": "Hardness Level",
+          "type": "integer"
+        },
+        "ideal_size_cm": {
+          "default": 0,
+          "description": "理想尺寸（厘米）",
+          "title": "Ideal Size Cm",
+          "type": "integer"
+        },
+        "erectile_dysfunction_duration_months": {
+          "default": 0,
+          "description": "勃起障碍持续时长（月）",
+          "title": "Erectile Dysfunction Duration Months",
+          "type": "integer"
+        },
+        "has_morning_erection": {
+          "default": "NOT_CAPTURED",
+          "description": "是否有晨勃",
+          "title": "Has Morning Erection",
+          "type": "string"
+        },
+        "past_medication_used": {
+          "default": "NOT_CAPTURED",
+          "description": "过往用药",
+          "title": "Past Medication Used",
+          "type": "string"
+        },
+        "chronic_diseases": {
+          "default": "NOT_CAPTURED",
+          "description": "慢性病",
+          "title": "Chronic Diseases",
+          "type": "string"
+        },
+        "masturbation_frequency": {
+          "default": "NOT_CAPTURED",
+          "description": "手淫频率",
+          "title": "Masturbation Frequency",
+          "type": "string"
+        }
+      },
+      "title": "PersonalMetrics",
+      "type": "object"
+    },
+    "ShippingAddress": {
+      "description": "收货地址",
+      "properties": {
+        "full_address": {
+          "default": "NOT_CAPTURED",
+          "description": "完整地址",
+          "title": "Full Address",
+          "type": "string"
+        },
+        "recipient_name": {
+          "default": "NOT_CAPTURED",
+          "description": "收件人姓名",
+          "title": "Recipient Name",
+          "type": "string"
+        },
+        "phone_number": {
+          "default": "NOT_CAPTURED",
+          "description": "电话号码",
+          "title": "Phone Number",
+          "type": "string"
+        }
+      },
+      "title": "ShippingAddress",
+      "type": "object"
+    },
+    "TransactionFacts": {
+      "description": "交易事实",
+      "properties": {
+        "selected_plan": {
+          "default": "NOT_CAPTURED",
+          "description": "选择的方案（A | B）",
+          "title": "Selected Plan",
+          "type": "string"
+        },
+        "confirmed_price": {
+          "default": 0,
+          "description": "确认的价格",
+          "title": "Confirmed Price",
+          "type": "integer"
+        },
+        "shipping_address": {
+          "$ref": "#/$defs/ShippingAddress"
+        }
+      },
+      "required": [
+        "shipping_address"
+      ],
+      "title": "TransactionFacts",
+      "type": "object"
+    },
+    "UserProfile": {
+      "description": "用户档案",
+      "properties": {
+        "personal_metrics": {
+          "$ref": "#/$defs/PersonalMetrics"
+        },
+        "reported_problems": {
+          "description": "报告的问题列表: EARLY_EJACULATION | INSUFFICIENT_HARDNESS | ERECTILE_DYSFUNCTION | SMALL_PENIS",
+          "items": {
+            "type": "string"
+          },
+          "title": "Reported Problems",
+          "type": "array"
+        },
+        "interaction_history": {
+          "$ref": "#/$defs/InteractionHistory"
+        }
+      },
+      "required": [
+        "personal_metrics",
+        "interaction_history"
+      ],
+      "title": "UserProfile",
+      "type": "object"
+    }
+  },
+  "description": "AE2 节点输出契约",
+  "properties": {
+    "user_profile": {
+      "$ref": "#/$defs/UserProfile"
+    },
+    "transaction_facts": {
+      "$ref": "#/$defs/TransactionFacts"
+    }
+  },
+  "required": [
+    "user_profile",
+    "transaction_facts"
+  ],
+  "title": "AE2Output",
+  "type": "object"
+}

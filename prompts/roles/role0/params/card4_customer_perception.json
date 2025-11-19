@@ -1,1 +1,172 @@
-{"objections":["价格","私有部署"],"motivations":["稳定性","合规"],"sentiment_guides":{"negative":"先共情","neutral":"给证据","positive":"推进微承诺"}}
+{
+  "card": "card_customer_perception",
+  "description": "客户感知卡片 - 定义需要从对话中捕获的用户属性（由AE2运行时提取）",
+  "parameters": [
+    {
+      "key": "user_age",
+      "type": "number",
+      "source": "context",
+      "default_value": 30,
+      "description": "用户年龄（岁）- 用于Playbook trigger判断和Archetype识别（如CP_ELDER_RESPECTFUL要求>=55岁）",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "AE2从对话中提取（如'¿Cuántos años tiene?' → '65 años'）"
+    },
+    {
+      "key": "user_city",
+      "type": "text",
+      "source": "context",
+      "default_value": "NOT_CAPTURED",
+      "description": "用户所在城市 - 用于物流判断和地域化话术",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "AE2从地址信息或对话中提取"
+    },
+    {
+      "key": "user_gender",
+      "type": "text",
+      "source": "context",
+      "default_value": "NOT_CAPTURED",
+      "description": "用户性别 - 用于话术个性化",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "AE2从对话语境中推断"
+    },
+    {
+      "key": "customer_trust_level",
+      "type": "number",
+      "source": "context",
+      "default_value": 5,
+      "description": "客户信任等级（0-10）- 用于判断是否进入成交阶段，低于5触发信任建立策略",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "AE3基于对话历史综合判断（异议次数、回复速度、语气等）"
+    },
+    {
+      "key": "purchase_intent_score",
+      "type": "number",
+      "source": "context",
+      "default_value": 5,
+      "description": "购买意向得分（0-10）- 用于Playbook触发条件判断，高于7触发成交链",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "AE3基于用户行为判断（主动询价、推进流程等）"
+    },
+    {
+      "key": "customer_emotional_state",
+      "type": "text",
+      "source": "context",
+      "default_value": "neutral",
+      "description": "客户情绪状态 - 用于DIP variant触发（anxious/hopeful/frustrated/embarrassed）",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "AE3从对话语气和内容中识别（如'会不会有副作用'→anxious）",
+      "enum_values": ["neutral", "anxious", "hopeful", "frustrated", "embarrassed", "skeptical"]
+    },
+    {
+      "key": "customer_risk_preference",
+      "type": "text",
+      "source": "context",
+      "default_value": "moderate",
+      "description": "客户风险偏好 - 用于方案推荐和话术调整（conservative/moderate/adventurous）",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "AE3从异议处理和决策模式中推断",
+      "enum_values": ["conservative", "moderate", "adventurous"]
+    },
+    {
+      "key": "customer_price_sensitivity",
+      "type": "text",
+      "source": "context",
+      "default_value": "moderate",
+      "description": "客户价格敏感度 - 用于价格异议处理策略选择（low/moderate/high）",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "AE3从价格异议和讨价还价行为中判断",
+      "enum_values": ["low", "moderate", "high"]
+    },
+    {
+      "key": "response_speed_category",
+      "type": "text",
+      "source": "context",
+      "default_value": "normal",
+      "description": "回复速度类别 - 用于Archetype识别（instant<2min/fast<5min/normal/slow>10min）",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "系统计算用户平均回复时间",
+      "enum_values": ["instant", "fast", "normal", "slow"]
+    },
+    {
+      "key": "message_length_category",
+      "type": "text",
+      "source": "context",
+      "default_value": "normal",
+      "description": "消息长度类别 - 用于Archetype识别（short<20字/normal/long>80字）",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "系统计算用户平均消息长度",
+      "enum_values": ["short", "normal", "long"]
+    },
+    {
+      "key": "conversation_stage",
+      "type": "text",
+      "source": "context",
+      "default_value": "CONSULT",
+      "description": "当前对话阶段 - 用于Archetype和Playbook触发条件",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "AE3基于里程碑判断当前阶段",
+      "enum_values": ["CONSULT", "DIAG", "VALUE", "PLAN", "PAYMENT", "LOGI", "NURTURE", "RETENTION", "SUPPORT"]
+    },
+    {
+      "key": "objections_count",
+      "type": "number",
+      "source": "context",
+      "default_value": 0,
+      "description": "异议提出次数 - 用于判断客户怀疑程度和触发CP_SKEPTICAL_OBJECTION",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "AE2统计interaction_history.objections_raised数组长度"
+    },
+    {
+      "key": "reported_problems",
+      "type": "array",
+      "source": "context",
+      "default_value": [],
+      "description": "用户报告的问题列表 - 用于诊断和方案推荐（EARLY_EJACULATION/INSUFFICIENT_HARDNESS/ERECTILE_DYSFUNCTION/SMALL_PENIS）",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "AE2从用户选择的问题编号或描述中提取"
+    },
+    {
+      "key": "custom_trigger_fields",
+      "type": "object",
+      "source": "context",
+      "default_value": {},
+      "description": "自定义触发字段 - B端可新增字段用于特定业务逻辑（如'has_used_viagra': boolean）",
+      "visible_by": ["system_internal"],
+      "editable_by": [],
+      "extraction_source": "AE2根据B端配置的提取规则从对话中提取",
+      "extensible": true,
+      "example_fields": {
+        "has_used_viagra": "boolean - 是否用过伟哥，触发对应选品策略",
+        "partner_satisfaction_level": "number - 伴侣满意度（0-10），用于复购触发",
+        "previous_treatment_failed": "boolean - 之前治疗是否失败，触发差异化说明"
+      }
+    }
+  ],
+  "metadata": {
+    "total_parameters": 14,
+    "target_range": "10-15",
+    "all_source": "context",
+    "all_visible_by": ["system_internal"],
+    "all_editable_by": [],
+    "extraction_agent": "AE2 (personal_metrics, transaction_facts) + AE3 (emotional_state, trust_level, stage)",
+    "usage_scenarios": [
+      "Playbook trigger条件判断（如user_age > 50）",
+      "Archetype识别（如CP_ELDER_RESPECTFUL要求age>=55）",
+      "DIP context_adaptation触发（如customer_emotional_state='anxious'）",
+      "自定义业务逻辑触发（如custom_trigger_fields.has_used_viagra=true）"
+    ]
+  }
+}

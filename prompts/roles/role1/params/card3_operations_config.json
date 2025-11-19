@@ -1,1 +1,227 @@
-{"guardrails":["不夸大SLA","不提前给价"],"forbidden":["虚假承诺"],"approval_levels":["AM","Legal","VP"]}
+{
+  "card_id": "card3_operations_config",
+  "card_name": "运营配置卡片",
+  "description": "定义营业时间、物流方式、收款方式等运营配置",
+  "parameters": [
+    {
+      "key": "business_hours_weekday",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "周一至周五 9:00-18:00",
+      "description": "工作日营业时间 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "business_hours_weekend",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "周六周日 10:00-16:00",
+      "description": "周末营业时间 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "shipping_duration",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "5-7天送达（需要经过美国海关）",
+      "description": "配送时效 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "shipping_zones",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "全国配送，快递送货上门",
+      "description": "配送区域 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "shipping_daily_evidence",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "每日为客户配制和发送定制产品",
+      "description": "每日发货证据 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "payment_methods",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "OXXO支付、电汇、货到付款",
+      "description": "支付方式 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "payment_link_validity",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "24小时内有效",
+      "description": "支付链接有效期 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "payment_legal_protection",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "根据国际法律，收到产品后必须支付费用，否则将涉嫌诈骗罪",
+      "description": "支付法律保障 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "payment_auto_confirmation",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "支付完成后，请将发票照片发送给医生确认",
+      "description": "支付确认机制 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "contact_whatsapp",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "+44 7742651093",
+      "description": "WhatsApp 联系方式 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "usage_protocol_rule_1",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "收到产品后第一时间联系医生，不要独自使用",
+      "description": "使用规则1 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "usage_protocol_rule_2",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "产品是根据您的情况量身定制的，必须在医生一对一指导下使用",
+      "description": "使用规则2 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "closure_blessing",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "De acuerdo. Que Dios te bendiga",
+      "description": "礼貌收尾祝福 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "hospital_mexico_name",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "Hospital de Urología del Centro Médico Nacional Siglo XXI",
+      "description": "墨西哥医院名称 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "hospital_mexico_address",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "Av. Cuauhtémoc 330, Doctores, 06720 Ciudad de México, CDMX",
+      "description": "墨西哥医院地址 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "hospital_mexico_website",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "https://www.imss.gob.mx/",
+      "description": "墨西哥医院网站 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "hospital_usa_name",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "Johns Hopkins Hospital",
+      "description": "美国医院名称 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "hospital_usa_address",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "1800 Orleans St, Baltimore, MD 21287, USA",
+      "description": "美国医院地址 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "hospital_usa_website",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "https://www.hopkinsmedicine.org/",
+      "description": "美国医院网站 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "hospital_uk_name",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "The Royal London Hospital",
+      "description": "英国医院名称 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "hospital_uk_address",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "Whitechapel Road, London, E1 1BB, United Kingdom",
+      "description": "英国医院地址 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "hospital_uk_website",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "https://www.thelondonclinic.co.uk/",
+      "description": "英国医院网站 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    }
+  ]
+}

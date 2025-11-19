@@ -1,33 +1,47 @@
-id: ae1.v1
-node: ae1
-description: "ae1 manifest"
-inherit_shared_protocols:
-  - _shared_protocols/system_core_data_protocol.md
-  - _shared_protocols/temporal_protocol.md
+# AE1 节点 Manifest
+# 业务信号与意图识别
+
+id: ae1
+version: "1.0.0"
+description: "识别用户业务信号、意图和阶段提示"
+
+# 片段加载顺序（7段标准结构）
 sections:
-  - file: 1_identity.md
-  - file: 2_mission.md
-  - file: 3_boundaries.md
-  - file: 4_methodology.md
-  - file: 5_io_contract.md
-  - file: 6_quality_checklist.md
-  - file: 7_activation.md
-protocols: []
+  - file: "1_identity.md"
+    name: "identity"
+  - file: "2_mission.md"
+    name: "mission"
+  - file: "3_boundaries.md"
+    name: "boundaries"
+  - file: "4_methodology.md"
+    name: "methodology"
+  - file: "5_io_contract.md"
+    name: "io_contract"
+  - file: "6_quality_checklist.md"
+    name: "quality_checklist"
+  - file: "7_activation.md"
+    name: "activation"
+
+# 共享协议继承
+shared_protocols:
+  - "system_core_data_protocol.md"
+  - "temporal_protocol.md"
+
+# 必需变量
 variables:
   required:
-    - role_identity
-    - products_services
-    - ops_config
-    - lifecycle_map
-    - milestones
+    - "full_conversation_history"
+    - "latest_message"
+    - "is_fresh_user"
+    - "current_timestamp"
   optional:
-    - event_mapping_rules_md
-    - actions_catalog
-    - chains_catalog
-    - dips_catalog
-    - playbooks
-    - cust_perception
-    - proactive_engagement
-style:
-  temperature: 0.2
-  max_tokens: 700
+    - "actions_catalog"
+    - "milestones"
+    - "ae2_facts"
+    - "ae3_stage"
+
+# 推理参数（默认）
+inference:
+  temperature: 0.3
+  max_tokens: 2000
+  top_p: 0.9

@@ -1,5 +1,667 @@
-{"playbooks":[
-  {"id":"PLAY_SUPPORT_PESSIMISM","description":"悲观情绪应对",
-   "trigger":{"actions":["ACT_DIAG_SIGNAL_SLA"],"requires":[],"blocks":[]},
-   "chain":"CHAIN_SUPPORT_PESSIMISM_ARC"}
-]}
+[
+  {
+    "id": "PLAY_VALUE_BUILD_AUTHORITY",
+    "description": "方法论理解后建立权威并获取反馈承诺",
+    "trigger": {
+      "actions": [
+        "ACT_VALUE_STATE_METHODOLOGY_UNDERSTOOD"
+      ],
+      "requires": [
+        "MILE_VALUE_METHODOLOGY_UNDERSTOOD"
+      ],
+      "blocks": [
+        "MILE_FEEDBACK_COMMITMENT_SECURED"
+      ]
+    },
+    "chain": "CHAIN_VALUE_BUILD_AUTHORITY"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_AGE",
+    "description": "诊断流程：收集年龄后根据问题类型询问下一指标",
+    "trigger": {
+      "actions": [
+        "ACT_DIAG_METRIC_AGE"
+      ],
+      "requires": [
+        "MILE_PROBLEM_DEFINED"
+      ],
+      "blocks": [
+        "MILE_AGE_COLLECTED"
+      ]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_AGE"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_DIFFERENTIATE",
+    "description": "触发差异化说明链",
+    "trigger": {
+      "actions": [
+        "ACT_SUPPORT_SIGNAL_OBJECTION_OTHERS_FAILED"
+      ],
+      "requires": [
+        "MILE_CONSULT_INITIATED"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_DIFFERENTIATE"
+  },
+  {
+    "id": "PLAY_CONSULT_GREET_AND_FRAME",
+    "description": "进线捕获：开场框架与问题选择",
+    "trigger": {
+      "actions": [
+        "ACT_CONSULT_SIGNAL_FLOW_START"
+      ],
+      "requires": [],
+      "blocks": [
+        "MILE_PROBLEM_DEFINED"
+      ]
+    },
+    "chain": "CHAIN_CONSULT_GREET_AND_FRAME"
+  },
+  {
+    "id": "PLAY_PAYMENT_REMINDER_LONG",
+    "description": "Moral anchoring after long silence",
+    "trigger": {
+      "actions": [
+        "ACT_PAYMENT_SIGNAL_SILENCE_POST_LINK_LONG"
+      ],
+      "requires": [
+        "MILE_PAYMENT_LINK_SENT"
+      ],
+      "blocks": [
+        "MILE_PAYMENT_CONFIRMED_BY_SYSTEM"
+      ]
+    },
+    "chain": "CHAIN_PAYMENT_REMINDER_LONG"
+  },
+  {
+    "id": "PLAY_DIAG_START_SINGLE_PROBLEM",
+    "description": "诊断启动：单问题选择后询问年龄",
+    "trigger": {
+      "actions": [
+        "ACT_CONSULT_INTENT_PROBLEM_SELECTED"
+      ],
+      "requires": [
+        "MILE_PROBLEM_DEFINED"
+      ],
+      "blocks": [
+        "MILE_AGE_COLLECTED"
+      ]
+    },
+    "chain": "CHAIN_DIAG_START_SINGLE_PROBLEM"
+  },
+  {
+    "id": "PLAY_RETENTION_USAGE_GUIDANCE",
+    "description": "提供使用指导",
+    "trigger": {
+      "actions": [
+        "ACT_RETENTION_STATE_DELIVERY_CONFIRMED"
+      ],
+      "requires": [
+        "MILE_LOGI_PACKAGE_DELIVERED"
+      ],
+      "blocks": [
+        "MILE_RETENTION_USAGE_GUIDANCE_PROVIDED"
+      ]
+    },
+    "chain": "CHAIN_RETENTION_USAGE_GUIDANCE"
+  },
+  {
+    "id": "PLAY_PAYMENT_SEND_LINK",
+    "description": "Send payment link after address confirmation",
+    "trigger": {
+      "actions": [
+        "ACT_LOGI_STATE_ADDRESS_CONFIRMED"
+      ],
+      "requires": [
+        "MILE_LOGI_ADDRESS_VERIFIED"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_PAYMENT_SEND_LINK"
+  },
+  {
+    "id": "PLAY_NURTURE_IN_TRANSIT_UPDATE",
+    "description": "同步包裹运输状态",
+    "trigger": {
+      "actions": [
+        "ACT_NURTURE_SIGNAL_PACKAGE_IN_TRANSIT"
+      ],
+      "requires": [
+        "MILE_NURTURE_SHIPPING_NOTIFICATION_SENT"
+      ],
+      "blocks": [
+        "MILE_NURTURE_PACKAGE_IN_TRANSIT"
+      ]
+    },
+    "chain": "CHAIN_NURTURE_IN_TRANSIT_UPDATE"
+  },
+  {
+    "id": "PLAY_LOGI_FINALIZE_ORDER",
+    "description": "Finalize order after payment confirmation",
+    "trigger": {
+      "actions": [
+        "ACT_VALUE_STATE_METHODOLOGY_UNDERSTOOD"
+      ],
+      "requires": [
+        "MILE_LOGI_ADDRESS_VERIFIED"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_LOGI_FINALIZE_ORDER"
+  },
+  {
+    "id": "PLAY_PAYMENT_REMINDER_SHORT",
+    "description": "Gentle reminder after short silence",
+    "trigger": {
+      "actions": [
+        "ACT_PAYMENT_SIGNAL_SILENCE_POST_LINK_SHORT"
+      ],
+      "requires": [
+        "MILE_PAYMENT_LINK_SENT"
+      ],
+      "blocks": [
+        "MILE_PAYMENT_CONFIRMED_BY_SYSTEM"
+      ]
+    },
+    "chain": "CHAIN_PAYMENT_REMINDER_SHORT"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_PRICE",
+    "description": "价格异议处理",
+    "trigger": {
+      "actions": [
+        "ACT_SUPPORT_SIGNAL_OBJECTION_PRICE"
+      ],
+      "requires": [
+        "MILE_PROBLEM_DEFINED"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_PRICE"
+  },
+  {
+    "id": "PLAY_DIAG_COMPLETE_AND_TRANSITION",
+    "description": "诊断完成：提供诊断总结并过渡到价值锚定",
+    "trigger": {
+      "actions": [
+        "ACT_DIAG_METRIC_FREQUENCY"
+      ],
+      "requires": [
+        "MILE_AGE_COLLECTED"
+      ],
+      "blocks": [
+        "MILE_DIAGNOSTIC_COMPLETED"
+      ]
+    },
+    "chain": "CHAIN_DIAG_COMPLETE_AND_TRANSITION"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_HARDNESS",
+    "description": "诊断流程：收集硬度后询问时长",
+    "trigger": {
+      "actions": [
+        "ACT_DIAG_METRIC_HARDNESS"
+      ],
+      "requires": [
+        "MILE_AGE_COLLECTED"
+      ],
+      "blocks": [
+        "MILE_DIAGNOSTIC_COMPLETED"
+      ]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_HARDNESS"
+  },
+  {
+    "id": "PLAY_RETENTION_PAIN_POINT_DISCOVERY",
+    "description": "挖掘二卖痛点",
+    "trigger": {
+      "actions": [
+        "ACT_RETENTION_INTENT_FEEDBACK_PROVIDED"
+      ],
+      "requires": [
+        "MILE_RETENTION_USAGE_GUIDANCE_PROVIDED"
+      ],
+      "blocks": [
+        "MILE_RETENTION_SECOND_SALE_PAIN_IDENTIFIED"
+      ]
+    },
+    "chain": "CHAIN_RETENTION_PAIN_POINT_DISCOVERY"
+  },
+  {
+    "id": "PLAY_DIAG_START_MULTI_PROBLEM",
+    "description": "诊断启动：多问题选择后重构框架并询问年龄",
+    "trigger": {
+      "actions": [
+        "ACT_CONSULT_INTENT_PROBLEM_MULTI_SELECTED"
+      ],
+      "requires": [
+        "MILE_PROBLEM_DEFINED"
+      ],
+      "blocks": [
+        "MILE_AGE_COLLECTED"
+      ]
+    },
+    "chain": "CHAIN_DIAG_START_MULTI_PROBLEM"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_TIMING",
+    "description": "时机异议处理",
+    "trigger": {
+      "actions": [
+        "ACT_SUPPORT_SIGNAL_OBJECTION_TIMING"
+      ],
+      "requires": [
+        "MILE_PROBLEM_DEFINED"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_TIMING"
+  },
+  {
+    "id": "PLAY_PAYMENT_REMINDER_MID",
+    "description": "Firm follow-up after mid silence",
+    "trigger": {
+      "actions": [
+        "ACT_PAYMENT_SIGNAL_SILENCE_POST_LINK_MID"
+      ],
+      "requires": [
+        "MILE_PAYMENT_LINK_SENT"
+      ],
+      "blocks": [
+        "MILE_PAYMENT_CONFIRMED_BY_SYSTEM"
+      ]
+    },
+    "chain": "CHAIN_PAYMENT_REMINDER_MID"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_SIZE",
+    "description": "诊断流程：收集尺寸后询问过往用药",
+    "trigger": {
+      "actions": [
+        "ACT_DIAG_METRIC_SIZE"
+      ],
+      "requires": [
+        "MILE_AGE_COLLECTED"
+      ],
+      "blocks": [
+        "MILE_DIAGNOSTIC_COMPLETED"
+      ]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_SIZE"
+  },
+  {
+    "id": "PLAY_PAYMENT_METHOD_GUIDANCE",
+    "description": "Provide payment method instructions",
+    "trigger": {
+      "actions": [
+        "ACT_PAYMENT_INTENT_PAYMENT_INTENT_SECURED",
+        "ACT_PAYMENT_STATE_METHOD_CHOSEN"
+      ],
+      "requires": [
+        "MILE_PAYMENT_LINK_SENT"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_PAYMENT_METHOD_GUIDANCE"
+  },
+  {
+    "id": "PLAY_NURTURE_DAILY_ENGAGEMENT",
+    "description": "每日培育消息维持参与度",
+    "trigger": {
+      "actions": [
+        "ACT_NURTURE_SIGNAL_DAILY_TRIGGER"
+      ],
+      "requires": [
+        "MILE_NURTURE_PACKAGE_IN_TRANSIT"
+      ],
+      "blocks": [
+        "MILE_LOGI_PACKAGE_DELIVERED"
+      ]
+    },
+    "chain": "CHAIN_NURTURE_DAILY_ENGAGEMENT"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_OTHERS_FAILED",
+    "description": "他品无效异议处理",
+    "trigger": {
+      "actions": [
+        "ACT_SUPPORT_SIGNAL_OBJECTION_OTHERS_FAILED"
+      ],
+      "requires": [
+        "MILE_PROBLEM_DEFINED"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_OTHERS_FAILED"
+  },
+  {
+    "id": "PLAY_VALUE_DIAGNOSTIC_SUMMARY",
+    "description": "诊断完成后触发价值锚定序列",
+    "trigger": {
+      "actions": [
+        "ACT_DIAG_METRIC_FREQUENCY"
+      ],
+      "requires": [
+        "MILE_DIAG_METRICS_COLLECTED"
+      ],
+      "blocks": [
+        "MILE_VALUE_DESIRE_CONFIRMED"
+      ]
+    },
+    "chain": "CHAIN_VALUE_DIAGNOSTIC_SUMMARY"
+  },
+  {
+    "id": "PLAY_VALUE_ANCHOR_METHODOLOGY",
+    "description": "用户确认渴望后呈现方法论",
+    "trigger": {
+      "actions": [
+        "ACT_VALUE_INTENT_DESIRE_CONFIRMED"
+      ],
+      "requires": [
+        "MILE_VALUE_DESIRE_CONFIRMED"
+      ],
+      "blocks": [
+        "MILE_VALUE_METHODOLOGY_UNDERSTOOD"
+      ]
+    },
+    "chain": "CHAIN_VALUE_ANCHOR_METHODOLOGY"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_SIDE_EFFECTS",
+    "description": "副作用异议处理",
+    "trigger": {
+      "actions": [
+        "ACT_SUPPORT_SIGNAL_OBJECTION_SIDE_EFFECTS"
+      ],
+      "requires": [
+        "MILE_PROBLEM_DEFINED"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_SIDE_EFFECTS"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_EFFECT",
+    "description": "效果异议处理",
+    "trigger": {
+      "actions": [
+        "ACT_SUPPORT_SIGNAL_OBJECTION_EFFECT"
+      ],
+      "requires": [
+        "MILE_PROBLEM_DEFINED"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_EFFECT"
+  },
+  {
+    "id": "PLAY_NURTURE_WELCOME_PERSONAL_CHANNEL",
+    "description": "欢迎用户到个人WhatsApp渠道",
+    "trigger": {
+      "actions": [
+        "ACT_NURTURE_STATE_PERSONAL_WHATSAPP_ADDED"
+      ],
+      "requires": [
+        "MILE_PAYMENT_CONFIRMED_BY_SYSTEM"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_NURTURE_WELCOME_PERSONAL_CHANNEL"
+  },
+  {
+    "id": "PLAY_LOGI_VERIFY_ADDRESS",
+    "description": "Verify user's provided address",
+    "trigger": {
+      "actions": [
+        "ACT_PLAN_INTENT_ADDRESS_PROVIDED"
+      ],
+      "requires": [
+        "MILE_PLAN_SELECTED"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_LOGI_VERIFY_ADDRESS"
+  },
+  {
+    "id": "PLAY_SUPPORT_OUT_OF_SCOPE",
+    "description": "超出范围问题处理",
+    "trigger": {
+      "actions": [
+        "ACT_SUPPORT_SIGNAL_OUT_OF_SCOPE"
+      ],
+      "requires": [],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OUT_OF_SCOPE"
+  },
+  {
+    "id": "PLAY_PAYMENT_RETRY_OR_SWITCH",
+    "description": "Handle payment failure or cancellation",
+    "trigger": {
+      "actions": [
+        "ACT_PAYMENT_SIGNAL_FAILED_RETRY"
+      ],
+      "requires": [
+        "MILE_PAYMENT_LINK_SENT"
+      ],
+      "blocks": [
+        "MILE_PAYMENT_CONFIRMED_BY_SYSTEM"
+      ]
+    },
+    "chain": "CHAIN_PAYMENT_RETRY_OR_SWITCH"
+  },
+  {
+    "id": "PLAY_PAYMENT_ACKNOWLEDGE_CLAIM",
+    "description": "Acknowledge user's payment claim",
+    "trigger": {
+      "actions": [
+        "ACT_PAYMENT_STATE_USER_CLAIMED"
+      ],
+      "requires": [
+        "MILE_PAYMENT_LINK_SENT"
+      ],
+      "blocks": [
+        "MILE_PAYMENT_CONFIRMED_BY_SYSTEM"
+      ]
+    },
+    "chain": "CHAIN_PAYMENT_ACKNOWLEDGE_CLAIM"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_DURATION",
+    "description": "诊断流程：收集时长后询问尺寸",
+    "trigger": {
+      "actions": [
+        "ACT_DIAG_METRIC_DURATION"
+      ],
+      "requires": [
+        "MILE_AGE_COLLECTED"
+      ],
+      "blocks": [
+        "MILE_DIAGNOSTIC_COMPLETED"
+      ]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_DURATION"
+  },
+  {
+    "id": "PLAY_SUPPORT_TERMINAL_GOODBYE",
+    "description": "对话收尾祝福",
+    "trigger": {
+      "actions": [
+        "ACT_SUPPORT_SIGNAL_GOODBYE"
+      ],
+      "requires": [],
+      "blocks": [
+        "MILE_SUPPORT_CONVERSATION_CLOSED"
+      ]
+    },
+    "chain": "CHAIN_SUPPORT_TERMINAL_GOODBYE"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_MEDICATION",
+    "description": "诊断流程：收集用药史后询问慢性病",
+    "trigger": {
+      "actions": [
+        "ACT_DIAG_METRIC_MEDICATION"
+      ],
+      "requires": [
+        "MILE_AGE_COLLECTED"
+      ],
+      "blocks": [
+        "MILE_DIAGNOSTIC_COMPLETED"
+      ]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_MEDICATION"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_DISEASE",
+    "description": "诊断流程：收集慢性病后询问手淫频率",
+    "trigger": {
+      "actions": [
+        "ACT_DIAG_METRIC_DISEASE"
+      ],
+      "requires": [
+        "MILE_AGE_COLLECTED"
+      ],
+      "blocks": [
+        "MILE_DIAGNOSTIC_COMPLETED"
+      ]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_DISEASE"
+  },
+  {
+    "id": "PLAY_SUPPORT_MINI_ACK",
+    "description": "极简确认回复",
+    "trigger": {
+      "actions": [
+        "ACT_SUPPORT_STATE_ACK_REQUIRED"
+      ],
+      "requires": [],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_MINI_ACK"
+  },
+  {
+    "id": "PLAY_PLAN_PRESENT_PRICE",
+    "description": "响应价格询问，直接呈现方案",
+    "trigger": {
+      "actions": [
+        "ACT_PLAN_INTENT_PRICE_INQUIRY"
+      ],
+      "requires": [
+        "MILE_VALUE_DESIRE_CONFIRMED"
+      ],
+      "blocks": [
+        "MILE_PLAN_PRESENTED"
+      ]
+    },
+    "chain": "CHAIN_PLAN_PRESENT_PRICE"
+  },
+  {
+    "id": "PLAY_NURTURE_FORMULATION_COMPLETE",
+    "description": "通知配方完成",
+    "trigger": {
+      "actions": [
+        "ACT_NURTURE_SIGNAL_FORMULATION_COMPLETE"
+      ],
+      "requires": [
+        "MILE_PAYMENT_CONFIRMED_BY_SYSTEM"
+      ],
+      "blocks": [
+        "MILE_NURTURE_FORMULATION_CONFIRMED"
+      ]
+    },
+    "chain": "CHAIN_NURTURE_FORMULATION_COMPLETE"
+  },
+  {
+    "id": "PLAY_PLAN_PRESENT_OPTIONS",
+    "description": "反馈承诺获取后呈现方案选项",
+    "trigger": {
+      "actions": [
+        "ACT_VALUE_INTENT_FEEDBACK_COMMITTED"
+      ],
+      "requires": [
+        "MILE_FEEDBACK_COMMITMENT_SECURED"
+      ],
+      "blocks": [
+        "MILE_PLAN_PRESENTED"
+      ]
+    },
+    "chain": "CHAIN_PLAN_PRESENT_OPTIONS"
+  },
+  {
+    "id": "PLAY_RETENTION_SECOND_SALE_OPENER",
+    "description": "开启二卖对话",
+    "trigger": {
+      "actions": [
+        "ACT_RETENTION_SIGNAL_NEW_PAIN_EXPRESSED"
+      ],
+      "requires": [
+        "MILE_RETENTION_SECOND_SALE_PAIN_IDENTIFIED"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_RETENTION_SECOND_SALE_OPENER"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_TRUST",
+    "description": "信任异议处理",
+    "trigger": {
+      "actions": [
+        "ACT_SUPPORT_SIGNAL_OBJECTION_TRUST"
+      ],
+      "requires": [
+        "MILE_PROBLEM_DEFINED"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_TRUST"
+  },
+  {
+    "id": "PLAY_RETENTION_PROGRESS_CHECK",
+    "description": "检查使用进展",
+    "trigger": {
+      "actions": [
+        "ACT_RETENTION_SIGNAL_PROGRESS_CHECK_TRIGGER"
+      ],
+      "requires": [
+        "MILE_RETENTION_USAGE_GUIDANCE_PROVIDED"
+      ],
+      "blocks": []
+    },
+    "chain": "CHAIN_RETENTION_PROGRESS_CHECK"
+  },
+  {
+    "id": "PLAY_PLAN_CONFIRM_SELECTION",
+    "description": "用户选择方案后确认并收集地址",
+    "trigger": {
+      "actions": [
+        "ACT_PLAN_INTENT_SELECTED"
+      ],
+      "requires": [
+        "MILE_PLAN_PRESENTED"
+      ],
+      "blocks": [
+        "MILE_PLAN_SELECTED"
+      ]
+    },
+    "chain": "CHAIN_PLAN_CONFIRM_SELECTION"
+  },
+  {
+    "id": "PLAY_NURTURE_SHIPPING_NOTIFICATION",
+    "description": "发送发货通知及使用规则",
+    "trigger": {
+      "actions": [
+        "ACT_NURTURE_SIGNAL_SHIPPING_NOTIFICATION"
+      ],
+      "requires": [
+        "MILE_NURTURE_FORMULATION_CONFIRMED"
+      ],
+      "blocks": [
+        "MILE_NURTURE_SHIPPING_NOTIFICATION_SENT"
+      ]
+    },
+    "chain": "CHAIN_NURTURE_SHIPPING_NOTIFICATION"
+  }
+]

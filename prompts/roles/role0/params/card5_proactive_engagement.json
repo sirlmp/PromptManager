@@ -1,1 +1,208 @@
-{"triggers":["试用到期前7天","关键职能沉默"],"cadences":{"email":"3-5-7","inapp":"每48小时"}}
+{
+  "card": "card_proactive_engagement",
+  "description": "主动触达卡片 - 定义沉默、事件和定时触达的触发器配置（基于事件注入测试规范的3种事件类型）",
+  "parameters": [
+    {
+      "key": "silence_threshold_minutes",
+      "type": "number",
+      "source": "static",
+      "value": 120,
+      "description": "沉默阈值（分钟）- 用户超过此时间未活动触发沉默重激活（高频优化参数，影响唤醒率）",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "USER_SILENCE",
+      "usage": "系统判断 silence_duration_seconds > (silence_threshold_minutes * 60) 时触发"
+    },
+    {
+      "key": "silence_reengagement_playbook",
+      "type": "text",
+      "source": "static",
+      "value": "PLAY_PAYMENT_REMINDER_LONG",
+      "description": "沉默重激活关联的Playbook - 触发后执行的策略（关联Card 0中的Playbook）",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "USER_SILENCE",
+      "usage": "沉默事件触发后，SC选择此Playbook执行对应Chain"
+    },
+    {
+      "key": "payment_success_playbook",
+      "type": "text",
+      "source": "static",
+      "value": "PLAY_PAYMENT_ACKNOWLEDGE_CLAIM",
+      "description": "支付成功关联的Playbook - 对应EXTERNAL_STATE_UPDATE (PAYMENT_GATEWAY, status='COMPLETED')",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "EXTERNAL_STATE_UPDATE",
+      "event_source": "PAYMENT_GATEWAY",
+      "event_status": "COMPLETED",
+      "usage": "支付成功后，感谢用户并启动物流流程"
+    },
+    {
+      "key": "payment_failed_playbook",
+      "type": "text",
+      "source": "static",
+      "value": "PLAY_PAYMENT_RETRY_OR_SWITCH",
+      "description": "支付失败关联的Playbook - 对应EXTERNAL_STATE_UPDATE (PAYMENT_GATEWAY, status='FAILED')",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "EXTERNAL_STATE_UPDATE",
+      "event_source": "PAYMENT_GATEWAY",
+      "event_status": "FAILED",
+      "usage": "支付失败后，引导用户重试或切换支付方式"
+    },
+    {
+      "key": "payment_refunded_playbook",
+      "type": "text",
+      "source": "static",
+      "value": "PLAY_SUPPORT_REFUND_HANDLING",
+      "description": "支付退款关联的Playbook - 对应EXTERNAL_STATE_UPDATE (PAYMENT_GATEWAY, status='REFUNDED')",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "EXTERNAL_STATE_UPDATE",
+      "event_source": "PAYMENT_GATEWAY",
+      "event_status": "REFUNDED",
+      "usage": "退款完成后，了解原因并尝试挽回"
+    },
+    {
+      "key": "package_shipped_playbook",
+      "type": "text",
+      "source": "static",
+      "value": "PLAY_NURTURE_SHIPPING_NOTIFICATION",
+      "description": "已发货关联的Playbook - 对应EXTERNAL_STATE_UPDATE (LOGISTICS_PROVIDER, status='SHIPPED')",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "EXTERNAL_STATE_UPDATE",
+      "event_source": "LOGISTICS_PROVIDER",
+      "event_status": "SHIPPED",
+      "usage": "包裹发货后，通知用户并提供追踪信息"
+    },
+    {
+      "key": "package_in_transit_playbook",
+      "type": "text",
+      "source": "static",
+      "value": "PLAY_NURTURE_IN_TRANSIT_UPDATE",
+      "description": "运输中关联的Playbook - 对应EXTERNAL_STATE_UPDATE (LOGISTICS_PROVIDER, status='IN_TRANSIT')",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "EXTERNAL_STATE_UPDATE",
+      "event_source": "LOGISTICS_PROVIDER",
+      "event_status": "IN_TRANSIT",
+      "usage": "包裹运输中，同步物流状态并建立期待感"
+    },
+    {
+      "key": "package_delivered_playbook",
+      "type": "text",
+      "source": "static",
+      "value": "PLAY_RETENTION_DELIVERY_CONFIRM",
+      "description": "已送达关联的Playbook - 对应EXTERNAL_STATE_UPDATE (LOGISTICS_PROVIDER, status='DELIVERED')",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "EXTERNAL_STATE_UPDATE",
+      "event_source": "LOGISTICS_PROVIDER",
+      "event_status": "DELIVERED",
+      "usage": "包裹送达后，确认收货并提供使用指导"
+    },
+    {
+      "key": "package_failed_attempt_playbook",
+      "type": "text",
+      "source": "static",
+      "value": "PLAY_LOGI_DELIVERY_RETRY",
+      "description": "派送失败关联的Playbook - 对应EXTERNAL_STATE_UPDATE (LOGISTICS_PROVIDER, status='FAILED_ATTEMPT')",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "EXTERNAL_STATE_UPDATE",
+      "event_source": "LOGISTICS_PROVIDER",
+      "event_status": "FAILED_ATTEMPT",
+      "usage": "派送失败后，协助用户重新安排配送"
+    },
+    {
+      "key": "user_follow_up_playbook",
+      "type": "text",
+      "source": "static",
+      "value": "PLAY_SCHEDULED_REENGAGEMENT",
+      "description": "用户跟进关联的Playbook - 对应SCHEDULED_TASK_TRIGGER (task_type='USER_FOLLOW_UP')",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "SCHEDULED_TASK_TRIGGER",
+      "task_type": "USER_FOLLOW_UP",
+      "usage": "用户请求的定时跟进（如'en 15 minutos'），使用original_request_expression构建个性化唤醒语"
+    },
+    {
+      "key": "nurture_cycle_day_1_playbook",
+      "type": "text",
+      "source": "static",
+      "value": "PLAY_NURTURE_DAY_1",
+      "description": "培育周期第1天关联的Playbook - 对应SCHEDULED_TASK_TRIGGER (task_type='NURTURE_CYCLE', day_since_conversion=1)",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "SCHEDULED_TASK_TRIGGER",
+      "task_type": "NURTURE_CYCLE",
+      "day_since_conversion": 1,
+      "usage": "转化后第1天，发送每日祝福建立情感连接（高频优化参数）"
+    },
+    {
+      "key": "nurture_cycle_day_3_playbook",
+      "type": "text",
+      "source": "static",
+      "value": "PLAY_NURTURE_DAY_3",
+      "description": "培育周期第3天关联的Playbook - 对应SCHEDULED_TASK_TRIGGER (task_type='NURTURE_CYCLE', day_since_conversion=3)",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "SCHEDULED_TASK_TRIGGER",
+      "task_type": "NURTURE_CYCLE",
+      "day_since_conversion": 3,
+      "usage": "转化后第3天，询问使用体验并提供指导"
+    },
+    {
+      "key": "nurture_cycle_day_7_playbook",
+      "type": "text",
+      "source": "static",
+      "value": "PLAY_NURTURE_DAY_7",
+      "description": "培育周期第7天关联的Playbook - 对应SCHEDULED_TASK_TRIGGER (task_type='NURTURE_CYCLE', day_since_conversion=7)",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "SCHEDULED_TASK_TRIGGER",
+      "task_type": "NURTURE_CYCLE",
+      "day_since_conversion": 7,
+      "usage": "转化后第7天，收集反馈并探查二卖痛点"
+    },
+    {
+      "key": "campaign_activation_playbook",
+      "type": "text",
+      "source": "static",
+      "value": "PLAY_CAMPAIGN_PROMO",
+      "description": "活动激活关联的Playbook - 对应SCHEDULED_TASK_TRIGGER (task_type='CAMPAIGN_ACTIVATION')",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"],
+      "event_type": "SCHEDULED_TASK_TRIGGER",
+      "task_type": "CAMPAIGN_ACTIVATION",
+      "usage": "定时营销活动触发（如每日5PM促销），使用campaign_id识别具体活动"
+    }
+  ],
+  "metadata": {
+    "total_parameters": 14,
+    "target_range": "5-10",
+    "note": "实际参数数量为14个，超出目标范围，但这是基于事件注入规范的完整覆盖。可根据业务优先级精简。",
+    "all_source": "static",
+    "all_visible_by": ["b_end_user"],
+    "all_editable_by": ["b_end_user"],
+    "event_types_covered": [
+      "USER_SILENCE (1个参数: silence_threshold_minutes + 1个playbook)",
+      "EXTERNAL_STATE_UPDATE - PAYMENT_GATEWAY (3个playbooks: success/failed/refunded)",
+      "EXTERNAL_STATE_UPDATE - LOGISTICS_PROVIDER (4个playbooks: shipped/in_transit/delivered/failed_attempt)",
+      "SCHEDULED_TASK_TRIGGER (5个playbooks: user_follow_up + nurture_day_1/3/7 + campaign)"
+    ],
+    "design_principles": [
+      "不修改事件格式 - 遵循事件注入测试规范的事件结构",
+      "仅修改payload - 通过参数控制注入到payload的数据（如silence_threshold_minutes）",
+      "关联Card 0策略 - 所有playbook引用必须在Card 0的旅程树中存在",
+      "Function参数为主 - 触发条件和阈值使用Function参数（系统实时计算）",
+      "Playbook引用为核心 - 触发后关联到具体Playbook，由SC执行对应Chain"
+    ],
+    "optimization_suggestions": [
+      "高频优化参数: silence_threshold_minutes（影响唤醒率）, nurture_cycle_day_1_playbook（影响参与度）",
+      "可精简参数: 合并相似事件的playbook（如package_shipped和package_in_transit可共用一个playbook）",
+      "可扩展字段: 为每个事件类型添加inject_*配置（如inject_silence_duration, inject_order_amount）"
+    ]
+  }
+}

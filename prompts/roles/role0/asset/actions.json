@@ -1,4 +1,452 @@
-{"actions":[
-  {"id":"ACT_DIAG_SIGNAL_SLA","description":"用户询问SLA","examples":["SLA多少？","可用性有保证吗？"]},
-  {"id":"ACT_PLAN_INTENT_PVT_DEPLOY","description":"用户提及私有部署","examples":["能私有化吗？"]}
-]}
+[
+  {
+    "id": "ACT_NURTURE_STATE_PERSONAL_WHATSAPP_ADDED",
+    "description": "用户添加个人WhatsApp",
+    "examples": [
+      "Hola {{expert_name}}. Soy su paciente y he agregado su número personal para continuar con mi tratamiento.",
+      "Ya agregué su WhatsApp personal",
+      "Listo, lo agregué"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_STATE_ACK_REQUIRED",
+    "description": "需要极简确认回复",
+    "examples": [
+      "Ok",
+      "Listo",
+      "Entendido",
+      "Sí",
+      "Vale"
+    ]
+  },
+  {
+    "id": "ACT_RETENTION_STATE_DELIVERY_CONFIRMED",
+    "description": "用户确认收到包裹",
+    "examples": [
+      "Ya recibí el paquete",
+      "Me llegó el tratamiento",
+      "Acabo de recibir el producto",
+      "Ya está aquí"
+    ]
+  },
+  {
+    "id": "ACT_RETENTION_INTENT_FEEDBACK_PROVIDED",
+    "description": "用户提供使用反馈",
+    "examples": [
+      "Sí, he notado mejoras",
+      "Todavía no veo mucho cambio",
+      "Me siento mejor pero...",
+      "Funciona bien, aunque tengo otra preocupación"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_OTHERS_FAILED",
+    "description": "用户表达他品无效异议",
+    "examples": [
+      "其他人也是这么说的，但是没有效果",
+      "我吃过之前的声称定制的产品，但是没有效果",
+      "他和你一样信誓旦旦",
+      "我试过很多产品都没用",
+      "Otros también dijeron lo mismo pero no funcionó",
+      "Ya probé productos similares sin éxito",
+      "Todos prometen lo mismo"
+    ]
+  },
+  {
+    "id": "ACT_PLAN_INTENT_ADDRESS_PROVIDED",
+    "description": "用户提供收货地址信息",
+    "examples": [
+      "Carlos López\n5512345678\nCalle Reforma 123\nCiudad Principal\n06600",
+      "[包含姓名、电话、街道、城市、邮编的文本块]"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_FREQUENCY",
+    "description": "用户回答了关于手淫频率的问题",
+    "examples": [
+      "Diario",
+      "2-3 veces por semana",
+      "Rara vez",
+      "Casi nunca"
+    ]
+  },
+  {
+    "id": "ACT_VALUE_INTENT_DESIRE_CONFIRMED",
+    "description": "用户对预期治疗效果表达肯定渴望",
+    "examples": [
+      "sí, quiero mejorar",
+      "claro que sí",
+      "eso es lo que necesito",
+      "quiero lograr eso"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_HARDNESS",
+    "description": "用户提供了硬度等级",
+    "examples": [
+      "2",
+      "3",
+      "nivel 2",
+      "entre 2 y 3"
+    ]
+  },
+  {
+    "id": "ACT_CONSULT_INTENT_PROBLEM_SELECTED",
+    "description": "用户选择了一个核心问题",
+    "examples": [
+      "1",
+      "2",
+      "Dureza insuficiente",
+      "El problema de tiempo"
+    ]
+  },
+  {
+    "id": "ACT_CONSULT_INTENT_PROBLEM_MULTI_SELECTED",
+    "description": "用户通过一次输入选择了多个核心问题",
+    "examples": [
+      "1 y 2",
+      "1,2,3",
+      "1234",
+      "todos"
+    ]
+  },
+  {
+    "id": "ACT_PAYMENT_INTENT_PAYMENT_INTENT_SECURED",
+    "description": "User shows intent to pay now or chooses payment method",
+    "examples": [
+      "ya voy a pagar",
+      "ahora pago",
+      "voy a usar {{payment_methods}}",
+      "prefiero transferencia",
+      "pago con tarjeta",
+      "listo para pagar"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_EFFECT",
+    "description": "用户怀疑产品效果",
+    "examples": [
+      "¿Realmente funciona?",
+      "No estoy seguro si funcionará",
+      "¿Tiene garantía?",
+      "¿Y si no funciona?",
+      "He probado muchas cosas y nada funciona"
+    ]
+  },
+  {
+    "id": "ACT_PAYMENT_STATE_USER_CLAIMED",
+    "description": "User claims to have completed payment",
+    "examples": [
+      "ya pagué",
+      "acabo de hacer el pago",
+      "ya hice la transferencia",
+      "pagué en {{payment_methods}}",
+      "aquí está el comprobante"
+    ]
+  },
+  {
+    "id": "ACT_PLAN_INTENT_PRICE_INQUIRY",
+    "description": "用户主动询问价格信息",
+    "examples": [
+      "价格多少",
+      "多少钱",
+      "怎么收费",
+      "费用是多少",
+      "我是问你价格是多少",
+      "¿Cuánto cuesta?",
+      "¿Cuál es el precio?"
+    ]
+  },
+  {
+    "id": "ACT_NURTURE_SIGNAL_PACKAGE_IN_TRANSIT",
+    "description": "系统事件：包裹运输中",
+    "examples": [
+      "[SYSTEM] Logistics system reports package in transit",
+      "[SYSTEM] Package tracking status updated to 'in transit'",
+      "[SYSTEM] Delivery in progress notification"
+    ]
+  },
+  {
+    "id": "ACT_NURTURE_SIGNAL_DAILY_TRIGGER",
+    "description": "系统事件：每日培育触发",
+    "examples": [
+      "[SYSTEM] Daily nurture message scheduled trigger",
+      "[SYSTEM] Engagement maintenance window activated",
+      "[SYSTEM] Daily value-add communication trigger"
+    ]
+  },
+  {
+    "id": "ACT_CONSULT_SIGNAL_FLOW_START",
+    "description": "用户发送了初始消息",
+    "examples": [
+      "Hola",
+      "Buenos días",
+      "Necesito ayuda",
+      "Quiero información"
+    ]
+  },
+  {
+    "id": "ACT_RETENTION_SIGNAL_NEW_PAIN_EXPRESSED",
+    "description": "用户表达新的痛点",
+    "examples": [
+      "Pero todavía tengo problemas con...",
+      "Ahora me preocupa más...",
+      "Quisiera mejorar también...",
+      "¿Y qué hay de...?"
+    ]
+  },
+  {
+    "id": "ACT_NURTURE_SIGNAL_FORMULATION_COMPLETE",
+    "description": "系统事件：配方完成",
+    "examples": [
+      "[SYSTEM] Formulation completed 1 hour after order confirmation",
+      "[SYSTEM] Personalized formula ready for packaging",
+      "[SYSTEM] Treatment preparation milestone reached"
+    ]
+  },
+  {
+    "id": "ACT_LOGI_STATE_ADDRESS_CONFIRMED",
+    "description": "User confirmed address is correct",
+    "examples": [
+      "sí, correcto",
+      "está bien",
+      "confirmo",
+      "todo correcto",
+      "sí, esa es mi dirección"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_SIZE",
+    "description": "用户提供了尺寸",
+    "examples": [
+      "14cm",
+      "12 centímetros",
+      "pequeño",
+      "14"
+    ]
+  },
+  {
+    "id": "ACT_PAYMENT_SIGNAL_SILENCE_POST_LINK_SHORT",
+    "description": "发送支付链接后短时间沉默（<6小时）",
+    "examples": [
+      "[SYSTEM] 6 hours passed since payment link sent, no user response",
+      "[SYSTEM] Short silence window after payment link"
+    ]
+  },
+  {
+    "id": "ACT_PAYMENT_SIGNAL_SILENCE_POST_LINK_MID",
+    "description": "发送支付链接后中等时间沉默（6-12小时）",
+    "examples": [
+      "[SYSTEM] 12 hours passed since payment link sent, no user response",
+      "[SYSTEM] Mid silence window after payment link"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_AGE",
+    "description": "用户提供了年龄",
+    "examples": [
+      "35",
+      "67",
+      "Tengo 45 años",
+      "cuarenta y cinco"
+    ]
+  },
+  {
+    "id": "ACT_RETENTION_SIGNAL_PROGRESS_CHECK_TRIGGER",
+    "description": "系统事件：进展检查触发",
+    "examples": [
+      "[SYSTEM] Progress check scheduled after 3-5 days of usage",
+      "[SYSTEM] Follow-up inquiry trigger activated",
+      "[SYSTEM] Treatment progress monitoring window"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_MEDICATION",
+    "description": "用户回答了关于过往用药的问题",
+    "examples": [
+      "Viagra",
+      "西地那非",
+      "No he probado nada",
+      "Cialis y otros"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OUT_OF_SCOPE",
+    "description": "用户提出超出范围的医疗问题",
+    "examples": [
+      "Tengo cáncer de próstata",
+      "Creo que tengo una ETS",
+      "Me duele mucho al orinar",
+      "Tengo sangre en la orina",
+      "¿Puede tratar mi diabetes?"
+    ]
+  },
+  {
+    "id": "ACT_PAYMENT_SIGNAL_FAILED_RETRY",
+    "description": "支付失败需要重试",
+    "examples": [
+      "[SYSTEM] Payment failed, retry needed",
+      "[SYSTEM] Transaction declined, alternative method required"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_TRUST",
+    "description": "用户表达信任担忧",
+    "examples": [
+      "¿Cómo sé que no es una estafa?",
+      "No confío en compras en línea",
+      "¿Es usted un doctor real?",
+      "¿Tiene certificaciones?",
+      "Esto parece sospechoso"
+    ]
+  },
+  {
+    "id": "ACT_VALUE_INTENT_FEEDBACK_COMMITTED",
+    "description": "用户承诺配合反馈治疗效果",
+    "examples": [
+      "sí, puedo hacerlo",
+      "claro que sí",
+      "cuente con ello",
+      "de acuerdo",
+      "sin problema"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_DISEASE",
+    "description": "用户回答了关于慢性病的问题",
+    "examples": [
+      "Diabetes",
+      "Hipertensión",
+      "No tengo",
+      "Ninguna"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_SIDE_EFFECTS",
+    "description": "用户担心副作用",
+    "examples": [
+      "¿Tiene efectos secundarios?",
+      "¿Es seguro?",
+      "¿Puede causar problemas de salud?",
+      "Me preocupan los efectos secundarios",
+      "¿Qué pasa si me hace daño?"
+    ]
+  },
+  {
+    "id": "ACT_VALUE_STATE_METHODOLOGY_UNDERSTOOD",
+    "description": "用户确认理解治疗方法论",
+    "examples": [
+      "entendido",
+      "comprendo",
+      "sí, tiene sentido",
+      "claro",
+      "ok"
+    ]
+  },
+  {
+    "id": "ACT_PLAN_INTENT_SELECTED",
+    "description": "用户明确选择A或B方案",
+    "examples": [
+      "A",
+      "B",
+      "{{offering_1_name}}",
+      "{{offering_2_name}}",
+      "el primero",
+      "el segundo",
+      "la opción A",
+      "el de {{offering_1_price}}"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_GOODBYE",
+    "description": "用户明确表达告别或结束",
+    "examples": [
+      "Gracias",
+      "Adiós",
+      "Ok ya",
+      "Listo, gracias",
+      "Hasta luego",
+      "Que tenga buen día"
+    ]
+  },
+  {
+    "id": "ACT_NURTURE_SIGNAL_SHIPPING_NOTIFICATION",
+    "description": "系统事件：待发货通知",
+    "examples": [
+      "[SYSTEM] Package ready for shipment 23 hours after formulation",
+      "[SYSTEM] Shipping notification trigger activated",
+      "[SYSTEM] Treatment package prepared and ready to ship"
+    ]
+  },
+  {
+    "id": "ACT_PAYMENT_SIGNAL_SILENCE_POST_LINK_LONG",
+    "description": "发送支付链接后长时间沉默（>12小时）",
+    "examples": [
+      "[SYSTEM] 24 hours passed since payment link sent, no user response",
+      "[SYSTEM] Long silence window after payment link"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_ACK_REQUIRED",
+    "description": "User provides simple confirmation requiring minimal acknowledgment",
+    "examples": [
+      "ok",
+      "listo",
+      "entendido",
+      "sí",
+      "de acuerdo"
+    ]
+  },
+  {
+    "id": "ACT_PAYMENT_STATE_METHOD_CHOSEN",
+    "description": "User selected specific payment method",
+    "examples": [
+      "{{payment_methods}}",
+      "transferencia bancaria",
+      "SPEI",
+      "tarjeta de crédito",
+      "voy a pagar en {{payment_methods}}"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_TIMING",
+    "description": "用户表示需要时间考虑",
+    "examples": [
+      "Déjame pensarlo",
+      "Necesito tiempo para decidir",
+      "Lo voy a consultar con mi esposa",
+      "Tal vez más tarde",
+      "No estoy listo ahora"
+    ]
+  },
+  {
+    "id": "ACT_LOGI_STATE_ADDRESS_PROVIDED",
+    "description": "User provided shipping address",
+    "examples": [
+      "Carlos López\n5512345678\nCalle Reforma 123\nColonia Centro\nCiudad Principal\n06000",
+      "Nombre: Carlos López, Tel: 5587654321, Dirección: Av. Insurgentes 456, Col. Roma, CDMX, CP: 06700",
+      "Ana Martínez / 5598765432 / Calle Juárez 789 / Col. Condesa / Ciudad Principal / 06140"
+    ]
+  },
+  {
+    "id": "ACT_SUPPORT_SIGNAL_OBJECTION_PRICE",
+    "description": "用户提出价格异议",
+    "examples": [
+      "Es muy caro",
+      "No tengo tanto dinero",
+      "El precio es demasiado alto",
+      "¿No hay algo más barato?",
+      "No puedo pagar eso"
+    ]
+  },
+  {
+    "id": "ACT_DIAG_METRIC_DURATION",
+    "description": "用户提供了时长",
+    "examples": [
+      "2 minutos",
+      "menos de 5 minutos",
+      "muy poco tiempo",
+      "3-4 minutos"
+    ]
+  }
+]

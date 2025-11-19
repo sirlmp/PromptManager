@@ -1,1 +1,10 @@
-
+{
+  "graphs": {
+    "agent": "agent.graph.agent:agent"
+  },
+  "env": ".env",
+  "dependencies": [
+    ".",
+    "prompts"
+  ]
+}

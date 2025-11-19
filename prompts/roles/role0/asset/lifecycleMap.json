@@ -1,6 +1,1233 @@
-{"stages":[
-  {"id":"DIAG","name":"诊断"},
-  {"id":"VALUE","name":"价值构建"},
-  {"id":"PLAN","name":"方案计划"},
-  {"id":"SUPPORT","name":"异议/风险"}
-]}
+[
+  {
+    "id": "lifecycle_root",
+    "type": "lifecycle",
+    "name": "客户生命周期",
+    "description": "从首次接触到复购的完整旅程",
+    "children": [
+      {
+        "id": "stage_consult",
+        "type": "stage",
+        "name": "咨询进线（CONSULT）",
+        "description": "建立首次接触，捕获进线",
+        "metadata": {
+          "stage_code": "CONSULT"
+        },
+        "children": [
+          {
+            "id": "phase_consult_opening",
+            "type": "phase",
+            "name": "开场与框架设定",
+            "description": "建立权威，呈现问题选择",
+            "children": [
+              {
+                "id": "playbook_consult_greet_and_frame",
+                "type": "playbook",
+                "name": "进线捕获：开场框架与问题选择",
+                "description": "进线捕获：开场框架与问题选择",
+                "metadata": {
+                  "playbook_id": "PLAY_CONSULT_GREET_AND_FRAME"
+                },
+                "children": [
+                  {
+                    "id": "strategy_consult_greet_and_frame",
+                    "type": "strategy",
+                    "name": "开场框架：建立权威并呈现问题选择",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_CONSULT_GREET_AND_FRAME"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stage_diag",
+        "type": "stage",
+        "name": "问题诊断（DIAG）",
+        "description": "收集用户指标，完成诊断",
+        "metadata": {
+          "stage_code": "DIAG"
+        },
+        "children": [
+          {
+            "id": "phase_diag_start",
+            "type": "phase",
+            "name": "诊断启动",
+            "description": "问题选择后开始收集指标",
+            "children": [
+              {
+                "id": "playbook_diag_start_single_problem",
+                "type": "playbook",
+                "name": "诊断启动：单问题选择后询问年龄",
+                "description": "诊断启动：单问题选择后询问年龄",
+                "metadata": {
+                  "playbook_id": "PLAY_DIAG_START_SINGLE_PROBLEM"
+                },
+                "children": [
+                  {
+                    "id": "strategy_diag_start_single_problem",
+                    "type": "strategy",
+                    "name": "诊断启动：单问题后询问年龄",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_DIAG_START_SINGLE_PROBLEM"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_diag_start_multi_problem",
+                "type": "playbook",
+                "name": "诊断启动：多问题选择后重构框架并询问年龄",
+                "description": "诊断启动：多问题选择后重构框架并询问年龄",
+                "metadata": {
+                  "playbook_id": "PLAY_DIAG_START_MULTI_PROBLEM"
+                },
+                "children": [
+                  {
+                    "id": "strategy_diag_start_multi_problem",
+                    "type": "strategy",
+                    "name": "诊断启动：多问题重构后询问年龄",
+                    "description": "双战术组合",
+                    "metadata": {
+                      "chain_id": "CHAIN_DIAG_START_MULTI_PROBLEM"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_diag_metrics_collection",
+            "type": "phase",
+            "name": "指标收集",
+            "description": "逐步收集年龄、硬度、时长等关键指标",
+            "children": [
+              {
+                "id": "playbook_diag_collect_age",
+                "type": "playbook",
+                "name": "诊断流程：收集年龄后根据问题类型询问下一指标",
+                "description": "诊断流程：收集年龄后根据问题类型询问下一指标",
+                "metadata": {
+                  "playbook_id": "PLAY_DIAG_COLLECT_AGE"
+                },
+                "children": [
+                  {
+                    "id": "strategy_diag_collect_age",
+                    "type": "strategy",
+                    "name": "Arc: 接收年龄 → 注入希望 → 询问下一指标",
+                    "description": "双战术组合",
+                    "metadata": {
+                      "chain_id": "CHAIN_DIAG_COLLECT_AGE"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_diag_collect_hardness",
+                "type": "playbook",
+                "name": "诊断流程：收集硬度后询问时长",
+                "description": "诊断流程：收集硬度后询问时长",
+                "metadata": {
+                  "playbook_id": "PLAY_DIAG_COLLECT_HARDNESS"
+                },
+                "children": [
+                  {
+                    "id": "strategy_diag_collect_hardness",
+                    "type": "strategy",
+                    "name": "Arc: 接收硬度 → 专业判断 → 询问时长",
+                    "description": "双战术组合",
+                    "metadata": {
+                      "chain_id": "CHAIN_DIAG_COLLECT_HARDNESS"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_diag_collect_duration",
+                "type": "playbook",
+                "name": "诊断流程：收集时长后询问尺寸",
+                "description": "诊断流程：收集时长后询问尺寸",
+                "metadata": {
+                  "playbook_id": "PLAY_DIAG_COLLECT_DURATION"
+                },
+                "children": [
+                  {
+                    "id": "strategy_diag_collect_duration",
+                    "type": "strategy",
+                    "name": "Arc: 接收时长 → 专业判断 → 询问尺寸",
+                    "description": "双战术组合",
+                    "metadata": {
+                      "chain_id": "CHAIN_DIAG_COLLECT_DURATION"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_diag_collect_size",
+                "type": "playbook",
+                "name": "诊断流程：收集尺寸后询问过往用药",
+                "description": "诊断流程：收集尺寸后询问过往用药",
+                "metadata": {
+                  "playbook_id": "PLAY_DIAG_COLLECT_SIZE"
+                },
+                "children": [
+                  {
+                    "id": "strategy_diag_collect_size",
+                    "type": "strategy",
+                    "name": "Arc: 接收尺寸 → 肯定目标 → 询问用药史",
+                    "description": "双战术组合",
+                    "metadata": {
+                      "chain_id": "CHAIN_DIAG_COLLECT_SIZE"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_diag_collect_medication",
+                "type": "playbook",
+                "name": "诊断流程：收集用药史后询问慢性病",
+                "description": "诊断流程：收集用药史后询问慢性病",
+                "metadata": {
+                  "playbook_id": "PLAY_DIAG_COLLECT_MEDICATION"
+                },
+                "children": [
+                  {
+                    "id": "strategy_diag_collect_medication",
+                    "type": "strategy",
+                    "name": "Arc: 接收用药史 → 专业评估 → 询问慢性病",
+                    "description": "双战术组合",
+                    "metadata": {
+                      "chain_id": "CHAIN_DIAG_COLLECT_MEDICATION"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_diag_collect_disease",
+                "type": "playbook",
+                "name": "诊断流程：收集慢性病后询问手淫频率",
+                "description": "诊断流程：收集慢性病后询问手淫频率",
+                "metadata": {
+                  "playbook_id": "PLAY_DIAG_COLLECT_DISEASE"
+                },
+                "children": [
+                  {
+                    "id": "strategy_diag_collect_disease",
+                    "type": "strategy",
+                    "name": "Arc: 接收慢性病 → 安全评估 → 询问频率",
+                    "description": "双战术组合",
+                    "metadata": {
+                      "chain_id": "CHAIN_DIAG_COLLECT_DISEASE"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_diag_completion",
+            "type": "phase",
+            "name": "诊断完成",
+            "description": "提供诊断总结，过渡到价值锚定",
+            "children": [
+              {
+                "id": "playbook_diag_complete_and_transition",
+                "type": "playbook",
+                "name": "诊断完成：提供诊断总结并过渡到价值锚定",
+                "description": "诊断完成：提供诊断总结并过渡到价值锚定",
+                "metadata": {
+                  "playbook_id": "PLAY_DIAG_COMPLETE_AND_TRANSITION"
+                },
+                "children": [
+                  {
+                    "id": "strategy_diag_complete_and_transition",
+                    "type": "strategy",
+                    "name": "Arc: 诊断总结 → 成功案例 → 确认渴望",
+                    "description": "三战术弧光响应",
+                    "metadata": {
+                      "chain_id": "CHAIN_DIAG_COMPLETE_AND_TRANSITION"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stage_value",
+        "type": "stage",
+        "name": "价值锚定（VALUE）",
+        "description": "注入希望，建立权威，获取承诺",
+        "metadata": {
+          "stage_code": "VALUE"
+        },
+        "children": [
+          {
+            "id": "phase_value_diagnostic_summary",
+            "type": "phase",
+            "name": "诊断总结与希望注入",
+            "description": "总结诊断结果，展示成功案例，确认渴望",
+            "children": [
+              {
+                "id": "playbook_value_diagnostic_summary",
+                "type": "playbook",
+                "name": "诊断完成后触发价值锚定序列",
+                "description": "诊断完成后触发价值锚定序列",
+                "metadata": {
+                  "playbook_id": "PLAY_VALUE_DIAGNOSTIC_SUMMARY"
+                },
+                "children": [
+                  {
+                    "id": "strategy_value_diagnostic_summary",
+                    "type": "strategy",
+                    "name": "诊断总结→成功案例→渴望确认",
+                    "description": "三战术弧光响应",
+                    "metadata": {
+                      "chain_id": "CHAIN_VALUE_DIAGNOSTIC_SUMMARY"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_value_methodology",
+            "type": "phase",
+            "name": "方法论呈现",
+            "description": "呈现治疗方法论，建立专业权威",
+            "children": [
+              {
+                "id": "playbook_value_anchor_methodology",
+                "type": "playbook",
+                "name": "用户确认渴望后呈现方法论",
+                "description": "用户确认渴望后呈现方法论",
+                "metadata": {
+                  "playbook_id": "PLAY_VALUE_ANCHOR_METHODOLOGY"
+                },
+                "children": [
+                  {
+                    "id": "strategy_value_anchor_methodology",
+                    "type": "strategy",
+                    "name": "方法论阐述→理解确认",
+                    "description": "双战术组合",
+                    "metadata": {
+                      "chain_id": "CHAIN_VALUE_ANCHOR_METHODOLOGY"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_value_authority_building",
+            "type": "phase",
+            "name": "权威建立与承诺收集",
+            "description": "强化权威，获取反馈承诺",
+            "children": [
+              {
+                "id": "playbook_value_build_authority",
+                "type": "playbook",
+                "name": "方法论理解后建立权威并获取反馈承诺",
+                "description": "方法论理解后建立权威并获取反馈承诺",
+                "metadata": {
+                  "playbook_id": "PLAY_VALUE_BUILD_AUTHORITY"
+                },
+                "children": [
+                  {
+                    "id": "strategy_value_build_authority",
+                    "type": "strategy",
+                    "name": "权威建立→反馈承诺获取",
+                    "description": "双战术组合",
+                    "metadata": {
+                      "chain_id": "CHAIN_VALUE_BUILD_AUTHORITY"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stage_plan",
+        "type": "stage",
+        "name": "方案呈现（PLAN）",
+        "description": "推动方案选择，收集地址",
+        "metadata": {
+          "stage_code": "PLAN"
+        },
+        "children": [
+          {
+            "id": "phase_plan_presentation",
+            "type": "phase",
+            "name": "方案呈现",
+            "description": "呈现方案选项或响应价格询问",
+            "children": [
+              {
+                "id": "playbook_plan_present_options",
+                "type": "playbook",
+                "name": "反馈承诺获取后呈现方案选项",
+                "description": "反馈承诺获取后呈现方案选项",
+                "metadata": {
+                  "playbook_id": "PLAY_PLAN_PRESENT_OPTIONS"
+                },
+                "children": [
+                  {
+                    "id": "strategy_plan_present_options",
+                    "type": "strategy",
+                    "name": "方案A/B呈现",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_PLAN_PRESENT_OPTIONS"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_plan_present_price",
+                "type": "playbook",
+                "name": "响应价格询问，直接呈现方案",
+                "description": "响应价格询问，直接呈现方案",
+                "metadata": {
+                  "playbook_id": "PLAY_PLAN_PRESENT_PRICE"
+                },
+                "children": [
+                  {
+                    "id": "strategy_plan_present_price",
+                    "type": "strategy",
+                    "name": "呈现方案和价格（响应价格询问）",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_PLAN_PRESENT_PRICE"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_plan_confirmation",
+            "type": "phase",
+            "name": "方案确认",
+            "description": "用户选择方案后确认并收集地址",
+            "children": [
+              {
+                "id": "playbook_plan_confirm_selection",
+                "type": "playbook",
+                "name": "用户选择方案后确认并收集地址",
+                "description": "用户选择方案后确认并收集地址",
+                "metadata": {
+                  "playbook_id": "PLAY_PLAN_CONFIRM_SELECTION"
+                },
+                "children": [
+                  {
+                    "id": "strategy_plan_confirm_selection",
+                    "type": "strategy",
+                    "name": "方案确认→地址收集（互动式结尾）",
+                    "description": "双战术组合",
+                    "metadata": {
+                      "chain_id": "CHAIN_PLAN_CONFIRM_SELECTION"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stage_payment",
+        "type": "stage",
+        "name": "支付激活（PAYMENT）",
+        "description": "发送支付链接，跟进支付完成",
+        "metadata": {
+          "stage_code": "PAYMENT"
+        },
+        "children": [
+          {
+            "id": "phase_payment_link_sending",
+            "type": "phase",
+            "name": "支付链接发送",
+            "description": "地址确认后发送支付链接",
+            "children": [
+              {
+                "id": "playbook_payment_send_link",
+                "type": "playbook",
+                "name": "Send payment link after address confirmation",
+                "description": "Send payment link after address confirmation",
+                "metadata": {
+                  "playbook_id": "PLAY_PAYMENT_SEND_LINK"
+                },
+                "children": [
+                  {
+                    "id": "strategy_payment_send_link",
+                    "type": "strategy",
+                    "name": "Send payment link",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_PAYMENT_SEND_LINK"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_payment_guidance",
+            "type": "phase",
+            "name": "支付指导",
+            "description": "提供支付方式说明和指导",
+            "children": [
+              {
+                "id": "playbook_payment_method_guidance",
+                "type": "playbook",
+                "name": "Provide payment method instructions",
+                "description": "Provide payment method instructions",
+                "metadata": {
+                  "playbook_id": "PLAY_PAYMENT_METHOD_GUIDANCE"
+                },
+                "children": [
+                  {
+                    "id": "strategy_payment_method_guidance",
+                    "type": "strategy",
+                    "name": "Payment instructions",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_PAYMENT_METHOD_GUIDANCE"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_payment_reminders",
+            "type": "phase",
+            "name": "支付提醒",
+            "description": "根据沉默时长发送不同强度的提醒",
+            "children": [
+              {
+                "id": "playbook_payment_reminder_short",
+                "type": "playbook",
+                "name": "Gentle reminder after short silence",
+                "description": "Gentle reminder after short silence",
+                "metadata": {
+                  "playbook_id": "PLAY_PAYMENT_REMINDER_SHORT"
+                },
+                "children": [
+                  {
+                    "id": "strategy_payment_reminder_short",
+                    "type": "strategy",
+                    "name": "Gentle reminder",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_PAYMENT_REMINDER_SHORT"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_payment_reminder_mid",
+                "type": "playbook",
+                "name": "Firm follow-up after mid silence",
+                "description": "Firm follow-up after mid silence",
+                "metadata": {
+                  "playbook_id": "PLAY_PAYMENT_REMINDER_MID"
+                },
+                "children": [
+                  {
+                    "id": "strategy_payment_reminder_mid",
+                    "type": "strategy",
+                    "name": "Firm reminder",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_PAYMENT_REMINDER_MID"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_payment_reminder_long",
+                "type": "playbook",
+                "name": "Moral anchoring after long silence",
+                "description": "Moral anchoring after long silence",
+                "metadata": {
+                  "playbook_id": "PLAY_PAYMENT_REMINDER_LONG"
+                },
+                "children": [
+                  {
+                    "id": "strategy_payment_reminder_long",
+                    "type": "strategy",
+                    "name": "Moral + authority reminder",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_PAYMENT_REMINDER_LONG"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_payment_claim_handling",
+            "type": "phase",
+            "name": "支付声明处理",
+            "description": "确认用户支付声明，处理失败重试",
+            "children": [
+              {
+                "id": "playbook_payment_acknowledge_claim",
+                "type": "playbook",
+                "name": "Acknowledge user's payment claim",
+                "description": "Acknowledge user's payment claim",
+                "metadata": {
+                  "playbook_id": "PLAY_PAYMENT_ACKNOWLEDGE_CLAIM"
+                },
+                "children": [
+                  {
+                    "id": "strategy_payment_acknowledge_claim",
+                    "type": "strategy",
+                    "name": "Ack payment claim",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_PAYMENT_ACKNOWLEDGE_CLAIM"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_payment_retry_or_switch",
+                "type": "playbook",
+                "name": "Handle payment failure or cancellation",
+                "description": "Handle payment failure or cancellation",
+                "metadata": {
+                  "playbook_id": "PLAY_PAYMENT_RETRY_OR_SWITCH"
+                },
+                "children": [
+                  {
+                    "id": "strategy_payment_retry_or_switch",
+                    "type": "strategy",
+                    "name": "Retry/switch payment",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_PAYMENT_RETRY_OR_SWITCH"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stage_logi",
+        "type": "stage",
+        "name": "地址收集（LOGI）",
+        "description": "验证地址，确认物流信息",
+        "metadata": {
+          "stage_code": "LOGI"
+        },
+        "children": [
+          {
+            "id": "phase_logi_address_verification",
+            "type": "phase",
+            "name": "地址验证",
+            "description": "验证用户提供的地址",
+            "children": [
+              {
+                "id": "playbook_logi_verify_address",
+                "type": "playbook",
+                "name": "Verify user's provided address",
+                "description": "Verify user's provided address",
+                "metadata": {
+                  "playbook_id": "PLAY_LOGI_VERIFY_ADDRESS"
+                },
+                "children": [
+                  {
+                    "id": "strategy_logi_verify_address",
+                    "type": "strategy",
+                    "name": "Verify user's shipping address",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_LOGI_VERIFY_ADDRESS"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_logi_order_finalization",
+            "type": "phase",
+            "name": "订单确认",
+            "description": "支付确认后最终确认订单",
+            "children": [
+              {
+                "id": "playbook_logi_finalize_order",
+                "type": "playbook",
+                "name": "Finalize order after payment confirmation",
+                "description": "Finalize order after payment confirmation",
+                "metadata": {
+                  "playbook_id": "PLAY_LOGI_FINALIZE_ORDER"
+                },
+                "children": [
+                  {
+                    "id": "strategy_logi_finalize_order",
+                    "type": "strategy",
+                    "name": "Finalize order",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_LOGI_FINALIZE_ORDER"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stage_nurture",
+        "type": "stage",
+        "name": "稳单培育（NURTURE）",
+        "description": "维护用户参与度，同步订单进展",
+        "metadata": {
+          "stage_code": "NURTURE"
+        },
+        "children": [
+          {
+            "id": "phase_nurture_channel_welcome",
+            "type": "phase",
+            "name": "渠道欢迎",
+            "description": "欢迎用户到个人WhatsApp渠道",
+            "children": [
+              {
+                "id": "playbook_nurture_welcome_personal_channel",
+                "type": "playbook",
+                "name": "欢迎用户到个人WhatsApp渠道",
+                "description": "欢迎用户到个人WhatsApp渠道",
+                "metadata": {
+                  "playbook_id": "PLAY_NURTURE_WELCOME_PERSONAL_CHANNEL"
+                },
+                "children": [
+                  {
+                    "id": "strategy_nurture_welcome_personal_channel",
+                    "type": "strategy",
+                    "name": "欢迎用户到个人渠道",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_NURTURE_WELCOME_PERSONAL_CHANNEL"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_nurture_order_updates",
+            "type": "phase",
+            "name": "订单进展同步",
+            "description": "通知配方完成、发货、运输状态",
+            "children": [
+              {
+                "id": "playbook_nurture_formulation_complete",
+                "type": "playbook",
+                "name": "通知配方完成",
+                "description": "通知配方完成",
+                "metadata": {
+                  "playbook_id": "PLAY_NURTURE_FORMULATION_COMPLETE"
+                },
+                "children": [
+                  {
+                    "id": "strategy_nurture_formulation_complete",
+                    "type": "strategy",
+                    "name": "通知配方完成并强化决策",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_NURTURE_FORMULATION_COMPLETE"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_nurture_shipping_notification",
+                "type": "playbook",
+                "name": "发送发货通知及使用规则",
+                "description": "发送发货通知及使用规则",
+                "metadata": {
+                  "playbook_id": "PLAY_NURTURE_SHIPPING_NOTIFICATION"
+                },
+                "children": [
+                  {
+                    "id": "strategy_nurture_shipping_notification",
+                    "type": "strategy",
+                    "name": "发货通知及仪式化指令",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_NURTURE_SHIPPING_NOTIFICATION"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_nurture_in_transit_update",
+                "type": "playbook",
+                "name": "同步包裹运输状态",
+                "description": "同步包裹运输状态",
+                "metadata": {
+                  "playbook_id": "PLAY_NURTURE_IN_TRANSIT_UPDATE"
+                },
+                "children": [
+                  {
+                    "id": "strategy_nurture_in_transit_update",
+                    "type": "strategy",
+                    "name": "运输状态更新",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_NURTURE_IN_TRANSIT_UPDATE"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_nurture_engagement",
+            "type": "phase",
+            "name": "日常培育",
+            "description": "每日培育消息维持参与度",
+            "children": [
+              {
+                "id": "playbook_nurture_daily_engagement",
+                "type": "playbook",
+                "name": "每日培育消息维持参与度",
+                "description": "每日培育消息维持参与度",
+                "metadata": {
+                  "playbook_id": "PLAY_NURTURE_DAILY_ENGAGEMENT"
+                },
+                "children": [
+                  {
+                    "id": "strategy_nurture_daily_engagement",
+                    "type": "strategy",
+                    "name": "每日培育消息",
+                    "description": "双战术组合",
+                    "metadata": {
+                      "chain_id": "CHAIN_NURTURE_DAILY_ENGAGEMENT"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stage_retention",
+        "type": "stage",
+        "name": "复购触发（RETENTION）",
+        "description": "提供使用指导，挖掘二卖痛点",
+        "metadata": {
+          "stage_code": "RETENTION"
+        },
+        "children": [
+          {
+            "id": "phase_retention_usage_guidance",
+            "type": "phase",
+            "name": "使用指导",
+            "description": "包裹送达后提供使用指导",
+            "children": [
+              {
+                "id": "playbook_retention_usage_guidance",
+                "type": "playbook",
+                "name": "提供使用指导",
+                "description": "提供使用指导",
+                "metadata": {
+                  "playbook_id": "PLAY_RETENTION_USAGE_GUIDANCE"
+                },
+                "children": [
+                  {
+                    "id": "strategy_retention_usage_guidance",
+                    "type": "strategy",
+                    "name": "提供个性化使用指导",
+                    "description": "三战术弧光响应",
+                    "metadata": {
+                      "chain_id": "CHAIN_RETENTION_USAGE_GUIDANCE"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_retention_progress_check",
+            "type": "phase",
+            "name": "进展检查",
+            "description": "检查使用进展和效果反馈",
+            "children": [
+              {
+                "id": "playbook_retention_progress_check",
+                "type": "playbook",
+                "name": "检查使用进展",
+                "description": "检查使用进展",
+                "metadata": {
+                  "playbook_id": "PLAY_RETENTION_PROGRESS_CHECK"
+                },
+                "children": [
+                  {
+                    "id": "strategy_retention_progress_check",
+                    "type": "strategy",
+                    "name": "检查使用进展并收集反馈",
+                    "description": "双战术组合",
+                    "metadata": {
+                      "chain_id": "CHAIN_RETENTION_PROGRESS_CHECK"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_retention_pain_discovery",
+            "type": "phase",
+            "name": "痛点挖掘",
+            "description": "挖掘二卖痛点，开启二卖对话",
+            "children": [
+              {
+                "id": "playbook_retention_pain_point_discovery",
+                "type": "playbook",
+                "name": "挖掘二卖痛点",
+                "description": "挖掘二卖痛点",
+                "metadata": {
+                  "playbook_id": "PLAY_RETENTION_PAIN_POINT_DISCOVERY"
+                },
+                "children": [
+                  {
+                    "id": "strategy_retention_pain_point_discovery",
+                    "type": "strategy",
+                    "name": "挖掘新痛点",
+                    "description": "三战术弧光响应",
+                    "metadata": {
+                      "chain_id": "CHAIN_RETENTION_PAIN_POINT_DISCOVERY"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_retention_second_sale_opener",
+                "type": "playbook",
+                "name": "开启二卖对话",
+                "description": "开启二卖对话",
+                "metadata": {
+                  "playbook_id": "PLAY_RETENTION_SECOND_SALE_OPENER"
+                },
+                "children": [
+                  {
+                    "id": "strategy_retention_second_sale_opener",
+                    "type": "strategy",
+                    "name": "开启二卖对话",
+                    "description": "完整ARC弧光响应",
+                    "metadata": {
+                      "chain_id": "CHAIN_RETENTION_SECOND_SALE_OPENER"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stage_support",
+        "type": "stage",
+        "name": "异议处理（SUPPORT）",
+        "description": "处理异议，对话收尾",
+        "metadata": {
+          "stage_code": "SUPPORT"
+        },
+        "children": [
+          {
+            "id": "phase_support_objections",
+            "type": "phase",
+            "name": "异议处理",
+            "description": "处理价格、效果、信任等各类异议",
+            "children": [
+              {
+                "id": "playbook_support_objection_price",
+                "type": "playbook",
+                "name": "价格异议处理",
+                "description": "价格异议处理",
+                "metadata": {
+                  "playbook_id": "PLAY_SUPPORT_OBJECTION_PRICE"
+                },
+                "children": [
+                  {
+                    "id": "strategy_support_objection_price",
+                    "type": "strategy",
+                    "name": "价格异议：打击-重构-希望-承诺",
+                    "description": "完整ARC弧光响应",
+                    "metadata": {
+                      "chain_id": "CHAIN_SUPPORT_OBJECTION_PRICE"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_support_objection_effect",
+                "type": "playbook",
+                "name": "效果异议处理",
+                "description": "效果异议处理",
+                "metadata": {
+                  "playbook_id": "PLAY_SUPPORT_OBJECTION_EFFECT"
+                },
+                "children": [
+                  {
+                    "id": "strategy_support_objection_effect",
+                    "type": "strategy",
+                    "name": "效果异议：双重打击-希望-承诺",
+                    "description": "完整ARC弧光响应",
+                    "metadata": {
+                      "chain_id": "CHAIN_SUPPORT_OBJECTION_EFFECT"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_support_objection_trust",
+                "type": "playbook",
+                "name": "信任异议处理",
+                "description": "信任异议处理",
+                "metadata": {
+                  "playbook_id": "PLAY_SUPPORT_OBJECTION_TRUST"
+                },
+                "children": [
+                  {
+                    "id": "strategy_support_objection_trust",
+                    "type": "strategy",
+                    "name": "信任异议：双重打击-希望-承诺",
+                    "description": "完整ARC弧光响应",
+                    "metadata": {
+                      "chain_id": "CHAIN_SUPPORT_OBJECTION_TRUST"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_support_objection_side_effects",
+                "type": "playbook",
+                "name": "副作用异议处理",
+                "description": "副作用异议处理",
+                "metadata": {
+                  "playbook_id": "PLAY_SUPPORT_OBJECTION_SIDE_EFFECTS"
+                },
+                "children": [
+                  {
+                    "id": "strategy_support_objection_side_effects",
+                    "type": "strategy",
+                    "name": "ARC: 副作用异议处理",
+                    "description": "完整ARC弧光响应",
+                    "metadata": {
+                      "chain_id": "CHAIN_SUPPORT_OBJECTION_SIDE_EFFECTS"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_support_objection_timing",
+                "type": "playbook",
+                "name": "时机异议处理",
+                "description": "时机异议处理",
+                "metadata": {
+                  "playbook_id": "PLAY_SUPPORT_OBJECTION_TIMING"
+                },
+                "children": [
+                  {
+                    "id": "strategy_support_objection_timing",
+                    "type": "strategy",
+                    "name": "ARC: 时机异议处理",
+                    "description": "完整ARC弧光响应",
+                    "metadata": {
+                      "chain_id": "CHAIN_SUPPORT_OBJECTION_TIMING"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_support_objection_others_failed",
+                "type": "playbook",
+                "name": "他品无效异议处理",
+                "description": "他品无效异议处理",
+                "metadata": {
+                  "playbook_id": "PLAY_SUPPORT_OBJECTION_OTHERS_FAILED"
+                },
+                "children": [
+                  {
+                    "id": "strategy_support_objection_others_failed",
+                    "type": "strategy",
+                    "name": "ARC: 他品无效异议处理",
+                    "description": "完整ARC弧光响应",
+                    "metadata": {
+                      "chain_id": "CHAIN_SUPPORT_OBJECTION_OTHERS_FAILED"
+                    },
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "playbook_support_objection_differentiate",
+                "type": "playbook",
+                "name": "触发差异化说明链",
+                "description": "触发差异化说明链",
+                "metadata": {
+                  "playbook_id": "PLAY_SUPPORT_OBJECTION_DIFFERENTIATE"
+                },
+                "children": [
+                  {
+                    "id": "strategy_support_objection_differentiate",
+                    "type": "strategy",
+                    "name": "ARC: 他品无效异议（差异化）",
+                    "description": "三战术弧光响应",
+                    "metadata": {
+                      "chain_id": "CHAIN_SUPPORT_OBJECTION_DIFFERENTIATE"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_support_boundary",
+            "type": "phase",
+            "name": "边界设定",
+            "description": "处理超出范围的问题",
+            "children": [
+              {
+                "id": "playbook_support_out_of_scope",
+                "type": "playbook",
+                "name": "超出范围问题处理",
+                "description": "超出范围问题处理",
+                "metadata": {
+                  "playbook_id": "PLAY_SUPPORT_OUT_OF_SCOPE"
+                },
+                "children": [
+                  {
+                    "id": "strategy_support_out_of_scope",
+                    "type": "strategy",
+                    "name": "ARC: 超出范围问题边界设定",
+                    "description": "三战术弧光响应",
+                    "metadata": {
+                      "chain_id": "CHAIN_SUPPORT_OUT_OF_SCOPE"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_support_minimal_response",
+            "type": "phase",
+            "name": "极简回复",
+            "description": "极简确认回复",
+            "children": [
+              {
+                "id": "playbook_support_mini_ack",
+                "type": "playbook",
+                "name": "极简确认回复",
+                "description": "极简确认回复",
+                "metadata": {
+                  "playbook_id": "PLAY_SUPPORT_MINI_ACK"
+                },
+                "children": [
+                  {
+                    "id": "strategy_support_mini_ack",
+                    "type": "strategy",
+                    "name": "MINI-REPLY: 极简确认",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_SUPPORT_MINI_ACK"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "phase_support_closure",
+            "type": "phase",
+            "name": "对话收尾",
+            "description": "对话收尾祝福",
+            "children": [
+              {
+                "id": "playbook_support_terminal_goodbye",
+                "type": "playbook",
+                "name": "对话收尾祝福",
+                "description": "对话收尾祝福",
+                "metadata": {
+                  "playbook_id": "PLAY_SUPPORT_TERMINAL_GOODBYE"
+                },
+                "children": [
+                  {
+                    "id": "strategy_support_terminal_goodbye",
+                    "type": "strategy",
+                    "name": "TERMINAL: 对话收尾祝福",
+                    "description": "单一战术执行",
+                    "metadata": {
+                      "chain_id": "CHAIN_SUPPORT_TERMINAL_GOODBYE"
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

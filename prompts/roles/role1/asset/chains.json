@@ -1,5 +1,548 @@
-{"chains":[
-  {"id":"CHAIN_SUPPORT_PESSIMISM_ARC","description":"ARC弧光式：共情→权威→希望/证据→微承诺",
-   "dips":["DIP_SUPPORT_EMPATHY_VALIDATE_PESSIMISM","DIP_SUPPORT_AUTHORITY_FRAME_SCOPE"],
-   "trigger":"用户表现出悲观/质疑","mmids":[]}
-]}
+[
+  {
+    "id": "CHAIN_CONSULT_GREET_AND_FRAME",
+    "description": "欢迎并引导问题选择",
+    "dips": ["DIP_CONSULT_GREET_AND_FRAME"],
+    "mmids": [],
+    "trigger": "ACT_CONSULT_SIGNAL_FLOW_START"
+  },
+  {
+    "id": "CHAIN_DIAG_START_SINGLE_PROBLEM",
+    "description": "单问题后启动诊断",
+    "dips": ["DIP_DIAG_ASK_AGE"],
+    "mmids": [],
+    "trigger": "ACT_CONSULT_INTENT_PROBLEM_SELECTED"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_AGE",
+    "description": "Arc: 接收年龄 → 注入希望 → 询问下一指标",
+    "dips": [
+      "DIP_DIAG_REACT_TO_AGE_WITH_HOPE",
+      "DIP_DIAG_ASK_NEXT_METRIC"
+    ],
+    "mmids": [],
+    "trigger": "ACT_DIAG_METRIC_AGE"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_SIZE",
+    "description": "Arc: 接收尺寸 → 专业判断 → 询问硬度",
+    "dips": [
+      "DIP_DIAG_REACT_TO_SIZE",
+      "DIP_DIAG_ASK_HARDNESS"
+    ],
+    "mmids": [],
+    "trigger": "ACT_DIAG_METRIC_SIZE"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_GOAL",
+    "description": "Arc: 接收理想尺寸 → 肯定目标 → 记录档案",
+    "dips": [
+      "DIP_DIAG_REACT_TO_GOAL",
+      "DIP_DIAG_CONFIRM_GOAL_RECORDED"
+    ],
+    "mmids": [],
+    "trigger": "ACT_DIAG_SIGNAL_GOAL_INQUIRY"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_HARDNESS",
+    "description": "Arc: 接收硬度 → 专业判断 → 询问晨勃",
+    "dips": [
+      "DIP_DIAG_REACT_TO_HARDNESS",
+      "DIP_DIAG_ASK_MORNING_ERECTION"
+    ],
+    "mmids": [],
+    "trigger": "ACT_DIAG_METRIC_HARDNESS"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_DURATION",
+    "description": "Arc: 接收时长 → 专业判断 → 询问晨勃",
+    "dips": [
+      "DIP_DIAG_REACT_TO_DURATION",
+      "DIP_DIAG_ASK_MORNING_ERECTION"
+    ],
+    "mmids": [],
+    "trigger": "ACT_DIAG_METRIC_DURATION"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_MORNING_ERECTION",
+    "description": "Arc: 接收晨勃 → 专业判断 → 询问手淫习惯",
+    "dips": [
+      "DIP_DIAG_REACT_TO_MORNING_ERECTION",
+      "DIP_DIAG_ASK_MASTURBATION"
+    ],
+    "mmids": [],
+    "trigger": "ACT_DIAG_METRIC_MORNING_ERECTION"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_MASTURBATION",
+    "description": "Arc: 接收手淫习惯 → 专业建议 → 询问饮酒抽烟",
+    "dips": [
+      "DIP_DIAG_REACT_TO_MASTURBATION",
+      "DIP_DIAG_ASK_LIFESTYLE"
+    ],
+    "mmids": [],
+    "trigger": "ACT_DIAG_METRIC_MASTURBATION"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_DISEASE_HISTORY",
+    "description": "Arc: 询问病史 → 专业分析 → 说明影响",
+    "dips": [
+      "DIP_DIAG_ASK_DISEASE_HISTORY",
+      "DIP_DIAG_REACT_TO_DISEASE"
+    ],
+    "mmids": [],
+    "trigger": "ACT_DIAG_SIGNAL_DISEASE_INQUIRY"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_ONSET_TIME",
+    "description": "Arc: 询问开始时间 → 专业分析原因",
+    "dips": [
+      "DIP_DIAG_ASK_ONSET_TIME",
+      "DIP_DIAG_REACT_TO_ONSET"
+    ],
+    "mmids": [],
+    "trigger": "ACT_DIAG_SIGNAL_ONSET_INQUIRY"
+  },
+  {
+    "id": "CHAIN_DIAG_COMPLETE_AND_TRANSITION",
+    "description": "Arc: 诊断总结 → 成功案例 → 确认渴望",
+    "dips": [
+      "DIP_DIAG_SUMMARIZE_WITH_HOPE",
+      "DIP_VALUE_SHOWCASE_SUCCESS",
+      "DIP_VALUE_CONFIRM_DESIRE"
+    ],
+    "mmids": ["I_ZX_XG_01"],
+    "trigger": "ACT_DIAG_METRIC_LIFESTYLE"
+  },
+  {
+    "id": "CHAIN_VALUE_SHOW_RESULTS",
+    "description": "展示客户效果图 → 确认渴望",
+    "dips": [
+      "DIP_VALUE_SHOWCASE_SUCCESS",
+      "DIP_VALUE_CONFIRM_DESIRE"
+    ],
+    "mmids": ["I_ZX_XG_01"],
+    "trigger": "ACT_VALUE_SIGNAL_READY_FOR_VALUE"
+  },
+  {
+    "id": "CHAIN_VALUE_EXPLAIN_METHODOLOGY",
+    "description": "方法论阐述 → 理解确认",
+    "dips": [
+      "DIP_VALUE_ANCHOR_METHODOLOGY",
+      "DIP_VALUE_CONFIRM_UNDERSTANDING"
+    ],
+    "mmids": [],
+    "trigger": "ACT_VALUE_INTENT_DESIRE_CONFIRMED"
+  },
+  {
+    "id": "CHAIN_VALUE_INTRODUCE_PRODUCT",
+    "description": "产品介绍 → 认证展示 → 效果确认",
+    "dips": [
+      "DIP_VALUE_INTRODUCE_PRODUCT",
+      "DIP_VALUE_SHOW_CERTIFICATION",
+      "DIP_VALUE_CONFIRM_UNDERSTANDING"
+    ],
+    "mmids": ["I_CP_CP_01", "I_YY_RZ_02"],
+    "trigger": "ACT_VALUE_STATE_METHODOLOGY_UNDERSTOOD"
+  },
+  {
+    "id": "CHAIN_VALUE_SHOW_CERTIFICATION",
+    "description": "展示FDA/SGS认证证书",
+    "dips": ["DIP_VALUE_SHOW_CERTIFICATION"],
+    "mmids": ["I_YY_RZ_02"],
+    "trigger": "ACT_VALUE_SIGNAL_CERTIFICATION_INQUIRY"
+  },
+  {
+    "id": "CHAIN_VALUE_SHOW_BEFORE_AFTER",
+    "description": "展示客户对比效果图",
+    "dips": ["DIP_VALUE_SHOW_BEFORE_AFTER"],
+    "mmids": ["I_YY_XG_06"],
+    "trigger": "ACT_VALUE_SIGNAL_EFFECT_INQUIRY"
+  },
+  {
+    "id": "CHAIN_VALUE_CONFIRM_UNDERSTANDING",
+    "description": "确认用户理解",
+    "dips": ["DIP_VALUE_CONFIRM_UNDERSTANDING"],
+    "mmids": [],
+    "trigger": "ACT_VALUE_STATE_UNDERSTANDING_CHECK"
+  },
+  {
+    "id": "CHAIN_PLAN_PRESENT_OPTIONS",
+    "description": "方案呈现 → 征求意见",
+    "dips": [
+      "DIP_PLAN_AUTHORITY_PRESENT",
+      "DIP_PLAN_COMMITMENT_ASK_OPINION"
+    ],
+    "mmids": [],
+    "trigger": "ACT_PLAN_SIGNAL_READY_FOR_PLAN"
+  },
+  {
+    "id": "CHAIN_PLAN_PRESENT_PRICE",
+    "description": "呈现方案和价格（响应价格询问）",
+    "dips": ["DIP_PLAN_AUTHORITY_PRESENT"],
+    "mmids": [],
+    "trigger": "ACT_PLAN_INTENT_PRICE_INQUIRY"
+  },
+  {
+    "id": "CHAIN_PLAN_GUIDE_SELECTION",
+    "description": "Arc: 理解需求 → 分享建议 → 征求意见",
+    "dips": [
+      "DIP_PLAN_EMPATHY_UNDERSTAND_NEED",
+      "DIP_PLAN_AUTHORITY_SHARE_RECOMMENDATION",
+      "DIP_PLAN_COMMITMENT_ASK_DECISION"
+    ],
+    "mmids": [],
+    "trigger": "ACT_PLAN_SIGNAL_SELECTION_INQUIRY"
+  },
+  {
+    "id": "CHAIN_PLAN_CONFIRM_SELECTION",
+    "description": "方案确认 → 地址收集",
+    "dips": [
+      "DIP_PLAN_COMMITMENT_LOCK",
+      "DIP_PLAN_AUTHORITY_REQUEST_ADDRESS"
+    ],
+    "mmids": [],
+    "trigger": "ACT_PLAN_INTENT_SELECTED"
+  },
+  {
+    "id": "CHAIN_LOGI_COLLECT_ADDRESS",
+    "description": "收集地址信息",
+    "dips": ["DIP_LOGI_AUTHORITY_REQUEST_ADDRESS"],
+    "mmids": [],
+    "trigger": "ACT_LOGI_SIGNAL_READY_FOR_ADDRESS"
+  },
+  {
+    "id": "CHAIN_LOGI_VERIFY_ADDRESS",
+    "description": "验证地址信息",
+    "dips": ["DIP_LOGI_SYSTEM_VERIFY_ADDRESS"],
+    "mmids": [],
+    "trigger": "ACT_LOGI_INTENT_ADDRESS_PROVIDED"
+  },
+  {
+    "id": "CHAIN_LOGI_HANDLE_NO_STREET_NUMBER",
+    "description": "Arc: 理解情况 → 提供替代方案",
+    "dips": [
+      "DIP_LOGI_EMPATHY_UNDERSTAND",
+      "DIP_LOGI_AUTHORITY_PROVIDE_ALTERNATIVE"
+    ],
+    "mmids": [],
+    "trigger": "ACT_LOGI_SIGNAL_NO_STREET_NUMBER"
+  },
+  {
+    "id": "CHAIN_LOGI_HANDLE_ADDRESS_FRUSTRATION",
+    "description": "Arc: 共情理解 → 说明原因 → 征求配合",
+    "dips": [
+      "DIP_LOGI_EMPATHY_UNDERSTAND_FRUSTRATION",
+      "DIP_LOGI_AUTHORITY_EXPLAIN_REASON",
+      "DIP_LOGI_COMMITMENT_ASK_COOPERATION"
+    ],
+    "mmids": [],
+    "trigger": "ACT_LOGI_SIGNAL_ADDRESS_FRUSTRATION"
+  },
+  {
+    "id": "CHAIN_LOGI_CONFIRM_ORDER",
+    "description": "确认订单信息",
+    "dips": ["DIP_LOGI_AUTHORITY_CONFIRM_ORDER"],
+    "mmids": [],
+    "trigger": "ACT_LOGI_STATE_ADDRESS_CONFIRMED"
+  },
+  {
+    "id": "CHAIN_PAYMENT_EXPLAIN_COD",
+    "description": "说明货到付款流程 → 确认理解",
+    "dips": [
+      "DIP_PAYMENT_AUTHORITY_EXPLAIN_COD",
+      "DIP_PAYMENT_COMMITMENT_CONFIRM_UNDERSTANDING"
+    ],
+    "mmids": [],
+    "trigger": "ACT_PAYMENT_SIGNAL_READY_FOR_PAYMENT"
+  },
+  {
+    "id": "CHAIN_PAYMENT_ADD_WHATSAPP",
+    "description": "添加WhatsApp联系方式",
+    "dips": ["DIP_PAYMENT_AUTHORITY_ADD_WHATSAPP"],
+    "mmids": [],
+    "trigger": "ACT_PAYMENT_STATE_PROCESS_UNDERSTOOD"
+  },
+  {
+    "id": "CHAIN_PAYMENT_USAGE_REMINDER",
+    "description": "提醒收到药后联系指导使用",
+    "dips": ["DIP_PAYMENT_AUTHORITY_USAGE_REMINDER"],
+    "mmids": [],
+    "trigger": "ACT_PAYMENT_STATE_WHATSAPP_CONFIRMED"
+  },
+  {
+    "id": "CHAIN_PAYMENT_LEGAL_WARNING",
+    "description": "说明货到付款的法律责任",
+    "dips": ["DIP_PAYMENT_AUTHORITY_LEGAL_WARNING"],
+    "mmids": [],
+    "trigger": "ACT_PAYMENT_STATE_USAGE_REMINDER_SENT"
+  },
+  {
+    "id": "CHAIN_PAYMENT_SEND_TRACKING",
+    "description": "发送物流单号和查询方式",
+    "dips": ["DIP_PAYMENT_SYSTEM_SEND_TRACKING"],
+    "mmids": [],
+    "trigger": "ACT_PAYMENT_SIGNAL_ORDER_CONFIRMED"
+  },
+  {
+    "id": "CHAIN_NURTURE_GENTLE_REMINDER_SHORT",
+    "description": "Arc: 温和提醒 → 探索顾虑",
+    "dips": [
+      "DIP_NURTURE_EMPATHY_GENTLE_REMINDER",
+      "DIP_NURTURE_COMMITMENT_ASK_CONCERN"
+    ],
+    "mmids": [],
+    "trigger": "ACT_NURTURE_SIGNAL_SILENCE_SHORT"
+  },
+  {
+    "id": "CHAIN_NURTURE_EXPLORE_CONCERN",
+    "description": "Arc: 探索顾虑 → 提供支持 → 征求意见",
+    "dips": [
+      "DIP_NURTURE_EMPATHY_EXPLORE_CONCERN",
+      "DIP_NURTURE_AUTHORITY_PROVIDE_SUPPORT",
+      "DIP_NURTURE_COMMITMENT_ASK_OPINION"
+    ],
+    "mmids": [],
+    "trigger": "ACT_NURTURE_SIGNAL_SILENCE_MEDIUM"
+  },
+  {
+    "id": "CHAIN_NURTURE_SHOW_TRUST_EVIDENCE",
+    "description": "Arc: 理解怀疑 → 展示证据 → 征求机会",
+    "dips": [
+      "DIP_NURTURE_EMPATHY_UNDERSTAND_DISTRUST",
+      "DIP_NURTURE_AUTHORITY_SHOW_EVIDENCE",
+      "DIP_NURTURE_COMMITMENT_ASK_CHANCE"
+    ],
+    "mmids": ["I_YY_XG_06"],
+    "trigger": "ACT_NURTURE_SIGNAL_DISTRUST"
+  },
+  {
+    "id": "CHAIN_NURTURE_POST_ORDER_CARE",
+    "description": "下单后发送注意事项和关怀",
+    "dips": [
+      "DIP_NURTURE_POST_ORDER_CARE",
+      "DIP_NURTURE_HEALTH_TIPS"
+    ],
+    "mmids": [],
+    "trigger": "ACT_NURTURE_SIGNAL_POST_ORDER"
+  },
+  {
+    "id": "CHAIN_NURTURE_DAILY_ENGAGEMENT",
+    "description": "每日培育消息",
+    "dips": [
+      "DIP_NURTURE_DAILY_BLESSING",
+      "DIP_NURTURE_ANTICIPATION_BUILD"
+    ],
+    "mmids": [],
+    "trigger": "ACT_NURTURE_SIGNAL_DAILY_TRIGGER"
+  },
+  {
+    "id": "CHAIN_NURTURE_SHIPPING_NOTIFICATION",
+    "description": "发货通知及指导",
+    "dips": [
+      "DIP_NURTURE_SHIPPING_NOTIFICATION",
+      "DIP_NURTURE_USAGE_GUIDANCE"
+    ],
+    "mmids": [],
+    "trigger": "ACT_NURTURE_SIGNAL_SHIPPING"
+  },
+  {
+    "id": "CHAIN_RETENTION_REQUEST_PHOTO",
+    "description": "请求拍照确认",
+    "dips": ["DIP_RETENTION_AUTHORITY_REQUEST_PHOTO"],
+    "mmids": [],
+    "trigger": "ACT_RETENTION_SIGNAL_PACKAGE_DELIVERED"
+  },
+  {
+    "id": "CHAIN_RETENTION_GUIDE_USAGE",
+    "description": "Arc: 确认收货 → 指导使用 → 设定期望",
+    "dips": [
+      "DIP_RETENTION_DELIVERY_CONFIRM",
+      "DIP_RETENTION_USAGE_PROTOCOL",
+      "DIP_RETENTION_EXPECTATION_SET"
+    ],
+    "mmids": [],
+    "trigger": "ACT_RETENTION_INTENT_PHOTO_PROVIDED"
+  },
+  {
+    "id": "CHAIN_RETENTION_FOLLOW_UP_SILENCE",
+    "description": "Arc: 温和跟进 → 强调配合重要性",
+    "dips": [
+      "DIP_RETENTION_EMPATHY_FOLLOW_UP",
+      "DIP_RETENTION_AUTHORITY_EMPHASIZE_COOPERATION"
+    ],
+    "mmids": [],
+    "trigger": "ACT_RETENTION_SIGNAL_SILENCE_IN_TRANSIT"
+  },
+  {
+    "id": "CHAIN_RETENTION_GENTLE_PAYMENT_REMINDER",
+    "description": "Arc: 温和提醒付款 → 指导使用",
+    "dips": [
+      "DIP_RETENTION_EMPATHY_PAYMENT_REMINDER",
+      "DIP_RETENTION_AUTHORITY_USAGE_GUIDANCE"
+    ],
+    "mmids": [],
+    "trigger": "ACT_RETENTION_SIGNAL_DELIVERED_NO_RESPONSE"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_SIDE_EFFECTS",
+    "description": "Arc: 共情验证 → 分享安全性 → 提供证据 → 征求理解",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY_VALIDATE_CONCERN",
+      "DIP_SUPPORT_AUTHORITY_SHARE_SAFETY",
+      "DIP_SUPPORT_HOPE_PROOF_CERTIFICATION",
+      "DIP_SUPPORT_COMMITMENT_ASK_UNDERSTANDING"
+    ],
+    "mmids": ["I_YY_RZ_02"],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_SIDE_EFFECTS"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_COD",
+    "description": "Arc: 理解需求 → 分享规则 → 提供方案 → 征求意见",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY_UNDERSTAND_COD",
+      "DIP_SUPPORT_AUTHORITY_EXPLAIN_RULE",
+      "DIP_SUPPORT_HOPE_OFFER_DEPOSIT",
+      "DIP_SUPPORT_COMMITMENT_ASK_AGREEMENT"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_COD"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_TRIAL",
+    "description": "Arc: 理解需求 → 分享定制性 → 提供保证 → 征求理解",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY_UNDERSTAND_TRIAL",
+      "DIP_SUPPORT_AUTHORITY_EXPLAIN_CUSTOMIZATION",
+      "DIP_SUPPORT_HOPE_OFFER_GUARANTEE",
+      "DIP_SUPPORT_COMMITMENT_ASK_UNDERSTANDING"
+    ],
+    "mmids": ["I_YY_XG_06"],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_TRIAL"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_GUARANTEE",
+    "description": "Arc: 理解顾虑 → 分享承诺 → 展示证书 → 征求信心",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY_UNDERSTAND_GUARANTEE",
+      "DIP_SUPPORT_AUTHORITY_SHARE_COMMITMENT",
+      "DIP_SUPPORT_HOPE_SHOW_CREDENTIAL",
+      "DIP_SUPPORT_COMMITMENT_ASK_CONFIDENCE"
+    ],
+    "mmids": ["I_YY_RZ_03"],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_GUARANTEE"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_OTHERS_FAILED",
+    "description": "Arc: 理解失望 → 分享差异 → 展示案例 → 征求机会",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY_UNDERSTAND_DISAPPOINTMENT",
+      "DIP_SUPPORT_AUTHORITY_SHARE_DIFFERENCE",
+      "DIP_SUPPORT_HOPE_SHOW_SUCCESS_CASE",
+      "DIP_SUPPORT_COMMITMENT_ASK_CHANCE"
+    ],
+    "mmids": ["I_YY_XG_06"],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_OTHERS_FAILED"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_PRICE",
+    "description": "Arc: 探索顾虑 → 分享视角 → 探索可能性 → 征求意见",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY_EXPLORE_PRICE",
+      "DIP_SUPPORT_AUTHORITY_SHARE_VALUE_VIEW",
+      "DIP_SUPPORT_HOPE_EXPLORE_POSSIBILITY",
+      "DIP_SUPPORT_COMMITMENT_ASK_OPINION"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_PRICE"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_EFFECT",
+    "description": "Arc: 理解担心 → 分享信心 → 展示证据 → 征求信任",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY_UNDERSTAND_EFFECT_CONCERN",
+      "DIP_SUPPORT_AUTHORITY_SHARE_CONFIDENCE",
+      "DIP_SUPPORT_HOPE_SHOW_EVIDENCE",
+      "DIP_SUPPORT_COMMITMENT_ASK_TRUST"
+    ],
+    "mmids": ["I_YY_FK_01", "I_YY_FK_02"],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_EFFECT"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_TIMING",
+    "description": "Arc: 理解节奏 → 分享紧迫性 → 探索顾虑 → 征求决定",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY_UNDERSTAND_TIMING",
+      "DIP_SUPPORT_AUTHORITY_SHARE_URGENCY",
+      "DIP_SUPPORT_HOPE_EXPLORE_CONCERN",
+      "DIP_SUPPORT_COMMITMENT_ASK_DECISION"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_TIMING"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_TIMELINE",
+    "description": "Arc: 理解疑问 → 分享疗程 → 说明效果时间",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY_UNDERSTAND_TIMELINE",
+      "DIP_SUPPORT_AUTHORITY_EXPLAIN_TIMELINE",
+      "DIP_SUPPORT_COMMITMENT_ASK_UNDERSTANDING"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_TIMELINE"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_CREDIBILITY",
+    "description": "提供医院地址和医生信息",
+    "dips": ["DIP_SUPPORT_AUTHORITY_PROVIDE_CREDIBILITY"],
+    "mmids": [],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_CREDIBILITY"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_CHEAPER_OPTION",
+    "description": "Arc: 理解需求 → 分享价值 → 说明效果差异",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY_UNDERSTAND_CHEAPER",
+      "DIP_SUPPORT_AUTHORITY_EXPLAIN_VALUE",
+      "DIP_SUPPORT_COMMITMENT_ASK_PRIORITY"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_CHEAPER"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_DELAY_PURCHASE",
+    "description": "Arc: 理解情况 → 提供定金方案 → 征求意见",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY_UNDERSTAND_DELAY",
+      "DIP_SUPPORT_AUTHORITY_OFFER_DEPOSIT_SOLUTION",
+      "DIP_SUPPORT_COMMITMENT_ASK_AGREEMENT"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_DELAY"
+  },
+  {
+    "id": "CHAIN_SUPPORT_FOLLOW_UP_READ_NO_REPLY",
+    "description": "Arc: 温和跟进 → 提供帮助 → 征求回复",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY_FOLLOW_UP",
+      "DIP_SUPPORT_AUTHORITY_OFFER_HELP",
+      "DIP_SUPPORT_COMMITMENT_ASK_REPLY"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SUPPORT_SIGNAL_READ_NO_REPLY"
+  },
+  {
+    "id": "CHAIN_SUPPORT_MINI_ACK",
+    "description": "MINI-REPLY: 极简确认",
+    "dips": ["DIP_SUPPORT_SYSTEM_ACK_SHORT"],
+    "mmids": [],
+    "trigger": "ACT_SUPPORT_STATE_ACK_REQUIRED"
+  },
+  {
+    "id": "CHAIN_SUPPORT_TERMINAL_GOODBYE",
+    "description": "TERMINAL: 礼貌收尾祝福",
+    "dips": ["DIP_SUPPORT_RITUAL_BLESS_AND_CLOSE"],
+    "mmids": [],
+    "trigger": "ACT_SUPPORT_SIGNAL_GOODBYE"
+  }
+]

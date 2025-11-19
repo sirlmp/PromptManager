@@ -1,5 +1,572 @@
-{"playbooks":[
-  {"id":"PLAY_SUPPORT_PESSIMISM","description":"悲观情绪应对",
-   "trigger":{"actions":["ACT_DIAG_SIGNAL_SLA"],"requires":[],"blocks":[]},
-   "chain":"CHAIN_SUPPORT_PESSIMISM_ARC"}
-]}
+[
+  {
+    "id": "PLAY_CONSULT_GREET_AND_FRAME",
+    "description": "首次接触时欢迎并引导问题选择",
+    "trigger": {
+      "actions": ["ACT_CONSULT_SIGNAL_FLOW_START"],
+      "requires": [],
+      "blocks": ["MILE_CONSULT_PROBLEM_DEFINED"]
+    },
+    "chain": "CHAIN_CONSULT_GREET_AND_FRAME"
+  },
+  {
+    "id": "PLAY_DIAG_START_SINGLE_PROBLEM",
+    "description": "用户选择单个问题后启动诊断",
+    "trigger": {
+      "actions": ["ACT_CONSULT_INTENT_PROBLEM_SELECTED"],
+      "requires": ["MILE_CONSULT_PROBLEM_DEFINED"],
+      "blocks": ["MILE_DIAG_AGE_COLLECTED"]
+    },
+    "chain": "CHAIN_DIAG_START_SINGLE_PROBLEM"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_AGE",
+    "description": "收集年龄后根据问题类型询问下一指标",
+    "trigger": {
+      "actions": ["ACT_DIAG_METRIC_AGE"],
+      "requires": ["MILE_CONSULT_PROBLEM_DEFINED"],
+      "blocks": ["MILE_DIAG_AGE_COLLECTED"]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_AGE"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_SIZE",
+    "description": "收集尺寸后询问硬度",
+    "trigger": {
+      "actions": ["ACT_DIAG_METRIC_SIZE"],
+      "requires": ["MILE_DIAG_AGE_COLLECTED"],
+      "blocks": ["MILE_DIAG_METRICS_COLLECTED"]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_SIZE"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_GOAL",
+    "description": "收集用户理想尺寸目标",
+    "trigger": {
+      "actions": ["ACT_DIAG_SIGNAL_GOAL_INQUIRY"],
+      "requires": ["MILE_DIAG_AGE_COLLECTED"],
+      "blocks": ["MILE_DIAG_GOAL_COLLECTED"]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_GOAL"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_HARDNESS",
+    "description": "收集硬度后询问晨勃",
+    "trigger": {
+      "actions": ["ACT_DIAG_METRIC_HARDNESS"],
+      "requires": ["MILE_DIAG_AGE_COLLECTED"],
+      "blocks": ["MILE_DIAG_METRICS_COLLECTED"]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_HARDNESS"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_DURATION",
+    "description": "收集性爱时长后询问晨勃",
+    "trigger": {
+      "actions": ["ACT_DIAG_METRIC_DURATION"],
+      "requires": ["MILE_DIAG_AGE_COLLECTED"],
+      "blocks": ["MILE_DIAG_METRICS_COLLECTED"]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_DURATION"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_MORNING_ERECTION",
+    "description": "收集晨勃后询问手淫习惯",
+    "trigger": {
+      "actions": ["ACT_DIAG_METRIC_MORNING_ERECTION"],
+      "requires": ["MILE_DIAG_AGE_COLLECTED"],
+      "blocks": ["MILE_DIAG_METRICS_COLLECTED"]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_MORNING_ERECTION"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_MASTURBATION",
+    "description": "收集手淫习惯后询问饮酒抽烟",
+    "trigger": {
+      "actions": ["ACT_DIAG_METRIC_MASTURBATION"],
+      "requires": ["MILE_DIAG_AGE_COLLECTED"],
+      "blocks": ["MILE_DIAG_METRICS_COLLECTED"]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_MASTURBATION"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_DISEASE_HISTORY",
+    "description": "50岁以上用户收集前列腺/糖尿病病史",
+    "trigger": {
+      "actions": ["ACT_DIAG_SIGNAL_DISEASE_INQUIRY"],
+      "requires": ["MILE_DIAG_AGE_COLLECTED"],
+      "blocks": ["MILE_DIAG_METRICS_COLLECTED"]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_DISEASE_HISTORY"
+  },
+  {
+    "id": "PLAY_DIAG_COLLECT_ONSET_TIME",
+    "description": "勃起障碍用户收集问题开始时间",
+    "trigger": {
+      "actions": ["ACT_DIAG_SIGNAL_ONSET_INQUIRY"],
+      "requires": ["MILE_DIAG_AGE_COLLECTED"],
+      "blocks": ["MILE_DIAG_METRICS_COLLECTED"]
+    },
+    "chain": "CHAIN_DIAG_COLLECT_ONSET_TIME"
+  },
+  {
+    "id": "PLAY_DIAG_COMPLETE_AND_TRANSITION",
+    "description": "诊断完成后总结并过渡到价值锚定",
+    "trigger": {
+      "actions": ["ACT_DIAG_METRIC_LIFESTYLE"],
+      "requires": ["MILE_DIAG_AGE_COLLECTED"],
+      "blocks": ["MILE_DIAG_COMPLETED"]
+    },
+    "chain": "CHAIN_DIAG_COMPLETE_AND_TRANSITION"
+  },
+  {
+    "id": "PLAY_VALUE_SHOW_RESULTS",
+    "description": "诊断完成后展示客户效果图",
+    "trigger": {
+      "actions": ["ACT_VALUE_SIGNAL_READY_FOR_VALUE"],
+      "requires": ["MILE_DIAG_COMPLETED"],
+      "blocks": ["MILE_VALUE_DESIRE_CONFIRMED"]
+    },
+    "chain": "CHAIN_VALUE_SHOW_RESULTS"
+  },
+  {
+    "id": "PLAY_VALUE_EXPLAIN_METHODOLOGY",
+    "description": "用户确认渴望效果后介绍方法论",
+    "trigger": {
+      "actions": ["ACT_VALUE_INTENT_DESIRE_CONFIRMED"],
+      "requires": ["MILE_VALUE_DESIRE_CONFIRMED"],
+      "blocks": ["MILE_VALUE_METHODOLOGY_UNDERSTOOD"]
+    },
+    "chain": "CHAIN_VALUE_EXPLAIN_METHODOLOGY"
+  },
+  {
+    "id": "PLAY_VALUE_INTRODUCE_PRODUCT",
+    "description": "方法论理解后介绍产品",
+    "trigger": {
+      "actions": ["ACT_VALUE_STATE_METHODOLOGY_UNDERSTOOD"],
+      "requires": ["MILE_VALUE_METHODOLOGY_UNDERSTOOD"],
+      "blocks": ["MILE_VALUE_PRODUCT_INTRODUCED"]
+    },
+    "chain": "CHAIN_VALUE_INTRODUCE_PRODUCT"
+  },
+  {
+    "id": "PLAY_VALUE_SHOW_CERTIFICATION",
+    "description": "用户询问认证时展示FDA/SGS证书",
+    "trigger": {
+      "actions": ["ACT_VALUE_SIGNAL_CERTIFICATION_INQUIRY"],
+      "requires": ["MILE_VALUE_PRODUCT_INTRODUCED"],
+      "blocks": []
+    },
+    "chain": "CHAIN_VALUE_SHOW_CERTIFICATION"
+  },
+  {
+    "id": "PLAY_VALUE_SHOW_BEFORE_AFTER",
+    "description": "用户询问效果时展示客户对比图",
+    "trigger": {
+      "actions": ["ACT_VALUE_SIGNAL_EFFECT_INQUIRY"],
+      "requires": ["MILE_VALUE_PRODUCT_INTRODUCED"],
+      "blocks": []
+    },
+    "chain": "CHAIN_VALUE_SHOW_BEFORE_AFTER"
+  },
+  {
+    "id": "PLAY_VALUE_CONFIRM_UNDERSTANDING",
+    "description": "确认用户理解方法论和产品",
+    "trigger": {
+      "actions": ["ACT_VALUE_STATE_UNDERSTANDING_CHECK"],
+      "requires": ["MILE_VALUE_PRODUCT_INTRODUCED"],
+      "blocks": ["MILE_VALUE_UNDERSTANDING_CONFIRMED"]
+    },
+    "chain": "CHAIN_VALUE_CONFIRM_UNDERSTANDING"
+  },
+  {
+    "id": "PLAY_PLAN_PRESENT_OPTIONS",
+    "description": "产品介绍完成后呈现方案选项",
+    "trigger": {
+      "actions": ["ACT_PLAN_SIGNAL_READY_FOR_PLAN"],
+      "requires": ["MILE_VALUE_PRODUCT_INTRODUCED"],
+      "blocks": ["MILE_PLAN_PRESENTED"]
+    },
+    "chain": "CHAIN_PLAN_PRESENT_OPTIONS"
+  },
+  {
+    "id": "PLAY_PLAN_PRESENT_PRICE",
+    "description": "用户主动询问价格时呈现方案",
+    "trigger": {
+      "actions": ["ACT_PLAN_INTENT_PRICE_INQUIRY"],
+      "requires": ["MILE_VALUE_DESIRE_CONFIRMED"],
+      "blocks": ["MILE_PLAN_PRESENTED"]
+    },
+    "chain": "CHAIN_PLAN_PRESENT_PRICE"
+  },
+  {
+    "id": "PLAY_PLAN_GUIDE_SELECTION",
+    "description": "用户询问哪个方案好时引导选择",
+    "trigger": {
+      "actions": ["ACT_PLAN_SIGNAL_SELECTION_INQUIRY"],
+      "requires": ["MILE_PLAN_PRESENTED"],
+      "blocks": ["MILE_PLAN_SELECTED"]
+    },
+    "chain": "CHAIN_PLAN_GUIDE_SELECTION"
+  },
+  {
+    "id": "PLAY_PLAN_CONFIRM_SELECTION",
+    "description": "用户选择方案后确认并收集地址",
+    "trigger": {
+      "actions": ["ACT_PLAN_INTENT_SELECTED"],
+      "requires": ["MILE_PLAN_PRESENTED"],
+      "blocks": ["MILE_PLAN_SELECTED"]
+    },
+    "chain": "CHAIN_PLAN_CONFIRM_SELECTION"
+  },
+  {
+    "id": "PLAY_LOGI_COLLECT_ADDRESS",
+    "description": "方案确认后收集地址信息",
+    "trigger": {
+      "actions": ["ACT_LOGI_SIGNAL_READY_FOR_ADDRESS"],
+      "requires": ["MILE_PLAN_SELECTED"],
+      "blocks": ["MILE_LOGI_ADDRESS_COLLECTED"]
+    },
+    "chain": "CHAIN_LOGI_COLLECT_ADDRESS"
+  },
+  {
+    "id": "PLAY_LOGI_VERIFY_ADDRESS",
+    "description": "用户提供地址后验证",
+    "trigger": {
+      "actions": ["ACT_LOGI_INTENT_ADDRESS_PROVIDED"],
+      "requires": ["MILE_PLAN_SELECTED"],
+      "blocks": ["MILE_LOGI_ADDRESS_VERIFIED"]
+    },
+    "chain": "CHAIN_LOGI_VERIFY_ADDRESS"
+  },
+  {
+    "id": "PLAY_LOGI_HANDLE_NO_STREET_NUMBER",
+    "description": "用户没有门牌号时提供替代方案",
+    "trigger": {
+      "actions": ["ACT_LOGI_SIGNAL_NO_STREET_NUMBER"],
+      "requires": ["MILE_LOGI_ADDRESS_COLLECTED"],
+      "blocks": ["MILE_LOGI_ADDRESS_VERIFIED"]
+    },
+    "chain": "CHAIN_LOGI_HANDLE_NO_STREET_NUMBER"
+  },
+  {
+    "id": "PLAY_LOGI_HANDLE_ADDRESS_FRUSTRATION",
+    "description": "用户觉得核对地址麻烦时共情处理",
+    "trigger": {
+      "actions": ["ACT_LOGI_SIGNAL_ADDRESS_FRUSTRATION"],
+      "requires": ["MILE_LOGI_ADDRESS_COLLECTED"],
+      "blocks": ["MILE_LOGI_ADDRESS_VERIFIED"]
+    },
+    "chain": "CHAIN_LOGI_HANDLE_ADDRESS_FRUSTRATION"
+  },
+  {
+    "id": "PLAY_LOGI_CONFIRM_ORDER",
+    "description": "地址确认后确认订单信息",
+    "trigger": {
+      "actions": ["ACT_LOGI_STATE_ADDRESS_CONFIRMED"],
+      "requires": ["MILE_LOGI_ADDRESS_VERIFIED"],
+      "blocks": ["MILE_LOGI_ORDER_CONFIRMED"]
+    },
+    "chain": "CHAIN_LOGI_CONFIRM_ORDER"
+  },
+  {
+    "id": "PLAY_PAYMENT_EXPLAIN_COD",
+    "description": "地址确认后说明货到付款流程",
+    "trigger": {
+      "actions": ["ACT_PAYMENT_SIGNAL_READY_FOR_PAYMENT"],
+      "requires": ["MILE_LOGI_ADDRESS_VERIFIED"],
+      "blocks": ["MILE_PAYMENT_PROCESS_EXPLAINED"]
+    },
+    "chain": "CHAIN_PAYMENT_EXPLAIN_COD"
+  },
+  {
+    "id": "PLAY_PAYMENT_ADD_WHATSAPP",
+    "description": "支付流程说明后添加WhatsApp",
+    "trigger": {
+      "actions": ["ACT_PAYMENT_STATE_PROCESS_UNDERSTOOD"],
+      "requires": ["MILE_PAYMENT_PROCESS_EXPLAINED"],
+      "blocks": ["MILE_PAYMENT_WHATSAPP_ADDED"]
+    },
+    "chain": "CHAIN_PAYMENT_ADD_WHATSAPP"
+  },
+  {
+    "id": "PLAY_PAYMENT_USAGE_REMINDER",
+    "description": "提醒用户收到药后联系指导使用",
+    "trigger": {
+      "actions": ["ACT_PAYMENT_STATE_WHATSAPP_CONFIRMED"],
+      "requires": ["MILE_PAYMENT_WHATSAPP_ADDED"],
+      "blocks": ["MILE_PAYMENT_USAGE_REMINDER_SENT"]
+    },
+    "chain": "CHAIN_PAYMENT_USAGE_REMINDER"
+  },
+  {
+    "id": "PLAY_PAYMENT_LEGAL_WARNING",
+    "description": "说明货到付款的法律责任",
+    "trigger": {
+      "actions": ["ACT_PAYMENT_STATE_USAGE_REMINDER_SENT"],
+      "requires": ["MILE_PAYMENT_USAGE_REMINDER_SENT"],
+      "blocks": ["MILE_PAYMENT_LEGAL_WARNING_SENT"]
+    },
+    "chain": "CHAIN_PAYMENT_LEGAL_WARNING"
+  },
+  {
+    "id": "PLAY_PAYMENT_SEND_TRACKING",
+    "description": "订单确认后发送物流单号",
+    "trigger": {
+      "actions": ["ACT_PAYMENT_SIGNAL_ORDER_CONFIRMED"],
+      "requires": ["MILE_PAYMENT_ORDER_PLACED"],
+      "blocks": ["MILE_PAYMENT_TRACKING_SENT"]
+    },
+    "chain": "CHAIN_PAYMENT_SEND_TRACKING"
+  },
+  {
+    "id": "PLAY_NURTURE_GENTLE_REMINDER_SHORT",
+    "description": "方案呈现后短时间沉默温和提醒",
+    "trigger": {
+      "actions": ["ACT_NURTURE_SIGNAL_SILENCE_SHORT"],
+      "requires": ["MILE_PLAN_PRESENTED"],
+      "blocks": ["MILE_PLAN_SELECTED"]
+    },
+    "chain": "CHAIN_NURTURE_GENTLE_REMINDER_SHORT"
+  },
+  {
+    "id": "PLAY_NURTURE_EXPLORE_CONCERN",
+    "description": "方案呈现后中等时间沉默探索顾虑",
+    "trigger": {
+      "actions": ["ACT_NURTURE_SIGNAL_SILENCE_MEDIUM"],
+      "requires": ["MILE_PLAN_PRESENTED"],
+      "blocks": ["MILE_PLAN_SELECTED"]
+    },
+    "chain": "CHAIN_NURTURE_EXPLORE_CONCERN"
+  },
+  {
+    "id": "PLAY_NURTURE_SHOW_TRUST_EVIDENCE",
+    "description": "首次接触后用户怀疑时展示信任证据",
+    "trigger": {
+      "actions": ["ACT_NURTURE_SIGNAL_DISTRUST"],
+      "requires": ["MILE_CONSULT_INITIATED"],
+      "blocks": []
+    },
+    "chain": "CHAIN_NURTURE_SHOW_TRUST_EVIDENCE"
+  },
+  {
+    "id": "PLAY_NURTURE_POST_ORDER_CARE",
+    "description": "下单后发送注意事项和关怀",
+    "trigger": {
+      "actions": ["ACT_NURTURE_SIGNAL_POST_ORDER"],
+      "requires": ["MILE_PAYMENT_ORDER_PLACED"],
+      "blocks": ["MILE_NURTURE_POST_ORDER_CARE_SENT"]
+    },
+    "chain": "CHAIN_NURTURE_POST_ORDER_CARE"
+  },
+  {
+    "id": "PLAY_NURTURE_DAILY_ENGAGEMENT",
+    "description": "下单后每日培育维持参与度",
+    "trigger": {
+      "actions": ["ACT_NURTURE_SIGNAL_DAILY_TRIGGER"],
+      "requires": ["MILE_PAYMENT_ORDER_PLACED"],
+      "blocks": ["MILE_LOGI_PACKAGE_DELIVERED"]
+    },
+    "chain": "CHAIN_NURTURE_DAILY_ENGAGEMENT"
+  },
+  {
+    "id": "PLAY_NURTURE_SHIPPING_NOTIFICATION",
+    "description": "发货后通知用户",
+    "trigger": {
+      "actions": ["ACT_NURTURE_SIGNAL_SHIPPING"],
+      "requires": ["MILE_PAYMENT_ORDER_PLACED"],
+      "blocks": ["MILE_NURTURE_SHIPPING_NOTIFIED"]
+    },
+    "chain": "CHAIN_NURTURE_SHIPPING_NOTIFICATION"
+  },
+  {
+    "id": "PLAY_RETENTION_REQUEST_PHOTO",
+    "description": "包裹签收后请求拍照",
+    "trigger": {
+      "actions": ["ACT_RETENTION_SIGNAL_PACKAGE_DELIVERED"],
+      "requires": ["MILE_NURTURE_SHIPPING_NOTIFIED"],
+      "blocks": ["MILE_RETENTION_PHOTO_RECEIVED"]
+    },
+    "chain": "CHAIN_RETENTION_REQUEST_PHOTO"
+  },
+  {
+    "id": "PLAY_RETENTION_GUIDE_USAGE",
+    "description": "收到照片后指导使用",
+    "trigger": {
+      "actions": ["ACT_RETENTION_INTENT_PHOTO_PROVIDED"],
+      "requires": ["MILE_RETENTION_PHOTO_RECEIVED"],
+      "blocks": ["MILE_RETENTION_USAGE_GUIDED"]
+    },
+    "chain": "CHAIN_RETENTION_GUIDE_USAGE"
+  },
+  {
+    "id": "PLAY_RETENTION_FOLLOW_UP_SILENCE",
+    "description": "包裹运送中用户不回复时温和跟进",
+    "trigger": {
+      "actions": ["ACT_RETENTION_SIGNAL_SILENCE_IN_TRANSIT"],
+      "requires": ["MILE_NURTURE_SHIPPING_NOTIFIED"],
+      "blocks": ["MILE_RETENTION_PHOTO_RECEIVED"]
+    },
+    "chain": "CHAIN_RETENTION_FOLLOW_UP_SILENCE"
+  },
+  {
+    "id": "PLAY_RETENTION_GENTLE_PAYMENT_REMINDER",
+    "description": "收货后温和提醒付款和使用指导",
+    "trigger": {
+      "actions": ["ACT_RETENTION_SIGNAL_DELIVERED_NO_RESPONSE"],
+      "requires": ["MILE_RETENTION_PHOTO_RECEIVED"],
+      "blocks": ["MILE_RETENTION_PAYMENT_COMPLETED"]
+    },
+    "chain": "CHAIN_RETENTION_GENTLE_PAYMENT_REMINDER"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_SIDE_EFFECTS",
+    "description": "用户担心副作用时处理",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_OBJECTION_SIDE_EFFECTS"],
+      "requires": [],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_SIDE_EFFECTS"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_COD",
+    "description": "用户要求货到付款时处理",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_OBJECTION_COD"],
+      "requires": [],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_COD"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_TRIAL",
+    "description": "用户要求试用装时处理",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_OBJECTION_TRIAL"],
+      "requires": [],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_TRIAL"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_GUARANTEE",
+    "description": "用户询问退款保证时处理",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_OBJECTION_GUARANTEE"],
+      "requires": [],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_GUARANTEE"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_OTHERS_FAILED",
+    "description": "用户表示用过其他产品无效时处理",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_OBJECTION_OTHERS_FAILED"],
+      "requires": [],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_OTHERS_FAILED"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_PRICE",
+    "description": "用户认为价格太贵时处理",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_OBJECTION_PRICE"],
+      "requires": ["MILE_PLAN_PRESENTED"],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_PRICE"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_EFFECT",
+    "description": "用户担心没效果时处理",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_OBJECTION_EFFECT"],
+      "requires": [],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_EFFECT"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_TIMING",
+    "description": "用户表示考虑一下时处理",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_OBJECTION_TIMING"],
+      "requires": ["MILE_PLAN_PRESENTED"],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_TIMING"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_TIMELINE",
+    "description": "用户询问治疗时长时处理",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_OBJECTION_TIMELINE"],
+      "requires": [],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_TIMELINE"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_CREDIBILITY",
+    "description": "用户询问医院地址/医生来源时处理",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_OBJECTION_CREDIBILITY"],
+      "requires": [],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_CREDIBILITY"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_CHEAPER_OPTION",
+    "description": "用户询问便宜产品时处理",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_OBJECTION_CHEAPER"],
+      "requires": ["MILE_PLAN_PRESENTED"],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_CHEAPER_OPTION"
+  },
+  {
+    "id": "PLAY_SUPPORT_OBJECTION_DELAY_PURCHASE",
+    "description": "用户因旅行/发薪日延迟购买时处理",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_OBJECTION_DELAY"],
+      "requires": ["MILE_PLAN_PRESENTED"],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_OBJECTION_DELAY_PURCHASE"
+  },
+  {
+    "id": "PLAY_SUPPORT_FOLLOW_UP_READ_NO_REPLY",
+    "description": "用户已读不回时温和跟进",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_READ_NO_REPLY"],
+      "requires": ["MILE_CONSULT_INITIATED"],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_FOLLOW_UP_READ_NO_REPLY"
+  },
+  {
+    "id": "PLAY_SUPPORT_MINI_ACK",
+    "description": "用户简短确认时极简回复",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_STATE_ACK_REQUIRED"],
+      "requires": [],
+      "blocks": []
+    },
+    "chain": "CHAIN_SUPPORT_MINI_ACK"
+  },
+  {
+    "id": "PLAY_SUPPORT_TERMINAL_GOODBYE",
+    "description": "用户告别时礼貌收尾",
+    "trigger": {
+      "actions": ["ACT_SUPPORT_SIGNAL_GOODBYE"],
+      "requires": [],
+      "blocks": ["MILE_SUPPORT_CONVERSATION_CLOSED"]
+    },
+    "chain": "CHAIN_SUPPORT_TERMINAL_GOODBYE"
+  }
+]

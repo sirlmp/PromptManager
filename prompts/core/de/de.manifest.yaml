@@ -1,33 +1,50 @@
-id: de.v1
-node: de
-description: "de manifest"
-inherit_shared_protocols:
-  - _shared_protocols/system_core_data_protocol.md
-  - _shared_protocols/temporal_protocol.md
+# DE 节点 Manifest
+# 演绎执行与消息生成
+
+id: de
+version: "1.1.0"
+description: "按 ARC 预算生成 2-4 条消息，链尾最多 1 问（强制简体中文输出）"
+
+# 片段加载顺序
 sections:
-  - file: 1_identity.md
-  - file: 2_mission.md
-  - file: 3_boundaries.md
-  - file: 4_methodology.md
-  - file: 5_io_contract.md
-  - file: 6_quality_checklist.md
-  - file: 7_activation.md
-protocols: []
+  - file: "01_identity.md"
+    name: "identity"
+  - file: "02_mission.md"
+    name: "mission"
+  - file: "03_boundaries.md"
+    name: "boundaries"
+  - file: "04_methodology.md"
+    name: "methodology"
+  - file: "05_io_contract.md"
+    name: "io_contract"
+  - file: "06_quality_checklist.md"
+    name: "quality_checklist"
+  - file: "07_activation.md"
+    name: "activation"
+
+# 共享协议
+shared_protocols:
+  - "system_core_data_protocol.md"
+  - "temporal_protocol.md"
+
+# 必需变量
 variables:
   required:
-    - role_identity
-    - products_services
-    - ops_config
-    - lifecycle_map
-    - milestones
+    - "full_conversation_history"
+    - "latest_message"
+    - "current_timestamp"
+    - "command_for_de"
   optional:
-    - event_mapping_rules_md
-    - actions_catalog
-    - chains_catalog
-    - dips_catalog
-    - playbooks
-    - cust_perception
-    - proactive_engagement
-style:
-  temperature: 0.2
-  max_tokens: 700
+    - "dips_catalog"
+    - "tones"
+    - "sc_playbook_id"
+    - "sc_chain_id"
+    - "ae1_signals"
+    - "ae2_facts"
+    - "ae3_stage"
+
+# 推理参数
+inference:
+  temperature: 0.7
+  max_tokens: 3000
+  top_p: 0.95

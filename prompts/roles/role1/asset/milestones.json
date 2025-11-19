@@ -1,3 +1,324 @@
-{"milestones":[
-  {"id":"MILE_DIAG_CORE_METRICS_COLLECTED","description":"三指标收齐","criteria":[{"indicator":"age","evidence":"有年龄"},{"indicator":"hardness","evidence":"有硬度"},{"indicator":"duration","evidence":"有时长"}]}
-]}
+[
+  {
+    "id": "MILE_CONSULT_INITIATED",
+    "description": "用户已发起首次对话",
+    "criteria": [
+      {
+        "indicator": "用户发送了首条消息",
+        "evidence": "对话历史中存在第一条user消息"
+      }
+    ]
+  },
+  {
+    "id": "MILE_CONSULT_PROBLEM_DEFINED",
+    "description": "用户已选择核心问题",
+    "criteria": [
+      {
+        "indicator": "系统呈现了问题选择列表",
+        "evidence": "最近的system消息包含1-3个问题选项"
+      },
+      {
+        "indicator": "用户明确选择了问题",
+        "evidence": "用户回复包含数字或问题描述"
+      }
+    ]
+  },
+  {
+    "id": "MILE_DIAG_AGE_COLLECTED",
+    "description": "用户已提供年龄",
+    "criteria": [
+      {
+        "indicator": "系统询问了年龄",
+        "evidence": "前序system消息包含年龄询问"
+      },
+      {
+        "indicator": "用户提供了合理年龄",
+        "evidence": "用户回复包含18-99范围内的数字"
+      }
+    ]
+  },
+  {
+    "id": "MILE_DIAG_METRICS_COLLECTED",
+    "description": "所有诊断指标已收集完成",
+    "criteria": [
+      {
+        "indicator": "用户已回答所有必需的诊断问题",
+        "evidence": "对话历史中包含年龄、尺寸/硬度/时长、晨勃、手淫习惯、饮酒抽烟等关键指标的回答"
+      }
+    ]
+  },
+  {
+    "id": "MILE_DIAG_COMPLETED",
+    "description": "诊断阶段已完成",
+    "criteria": [
+      {
+        "indicator": "已收集所有核心指标",
+        "evidence": "年龄、问题相关指标、生活习惯均已收集"
+      },
+      {
+        "indicator": "系统提供了诊断总结",
+        "evidence": "system消息包含基于收集数据的个性化总结"
+      }
+    ]
+  },
+  {
+    "id": "MILE_VALUE_DESIRE_CONFIRMED",
+    "description": "用户已确认对治疗效果的渴望",
+    "criteria": [
+      {
+        "indicator": "系统展示成功案例并询问用户是否渴望类似效果",
+        "evidence": "用户回复表达肯定渴望（如'是的'、'我想要'、'当然'）"
+      }
+    ]
+  },
+  {
+    "id": "MILE_VALUE_METHODOLOGY_UNDERSTOOD",
+    "description": "用户已理解治疗方法论",
+    "criteria": [
+      {
+        "indicator": "系统阐述'两步走'方法论并询问是否理解",
+        "evidence": "用户回复确认理解（如'明白'、'可以理解'、'懂了'）"
+      }
+    ]
+  },
+  {
+    "id": "MILE_VALUE_PRODUCT_INTRODUCED",
+    "description": "产品已介绍给用户",
+    "criteria": [
+      {
+        "indicator": "系统已完整介绍产品成分和认证",
+        "evidence": "对话历史中包含产品介绍、FDA/SGS认证说明"
+      },
+      {
+        "indicator": "用户表达理解或认同",
+        "evidence": "用户回复表示理解或提出相关问题"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PLAN_PRESENTED",
+    "description": "治疗方案已呈现给用户",
+    "criteria": [
+      {
+        "indicator": "系统消息包含方案1和方案2的完整描述和定价",
+        "evidence": "消息中包含两个方案的详细信息、价格和保证"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PLAN_SELECTED",
+    "description": "用户已选择治疗方案",
+    "criteria": [
+      {
+        "indicator": "用户明确选择了方案1或方案2",
+        "evidence": "用户回复包含方案选择（如'我选方案1'、'方案2'）"
+      }
+    ]
+  },
+  {
+    "id": "MILE_LOGI_ADDRESS_COLLECTED",
+    "description": "用户已提供收货地址信息",
+    "criteria": [
+      {
+        "indicator": "系统请求结构化地址信息",
+        "evidence": "用户回复包含姓名、电话、街道、城市、邮编等地址要素"
+      }
+    ]
+  },
+  {
+    "id": "MILE_LOGI_ADDRESS_VERIFIED",
+    "description": "收货地址已验证确认",
+    "criteria": [
+      {
+        "indicator": "用户确认地址信息正确",
+        "evidence": "用户回复确认地址或提供完整地址信息"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PAYMENT_PROCESS_EXPLAINED",
+    "description": "支付流程已说明",
+    "criteria": [
+      {
+        "indicator": "系统已说明货到付款流程",
+        "evidence": "对话历史中包含货到付款、5-7天送达等流程说明"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PAYMENT_WHATSAPP_ADDED",
+    "description": "用户已添加WhatsApp",
+    "criteria": [
+      {
+        "indicator": "系统询问是否可以添加WhatsApp",
+        "evidence": "用户回复确认可以添加（如'可以'、'好的'）"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PAYMENT_LEGAL_WARNING_SENT",
+    "description": "法律警告已发送",
+    "criteria": [
+      {
+        "indicator": "系统已发送法律警告信息",
+        "evidence": "对话历史中包含法律警告和证据保留说明"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PAYMENT_ORDER_PLACED",
+    "description": "订单已下单",
+    "criteria": [
+      {
+        "indicator": "系统确认订单信息",
+        "evidence": "对话历史中包含订单确认和发货安排"
+      }
+    ]
+  },
+  {
+    "id": "MILE_NURTURE_SHIPPING_NOTIFIED",
+    "description": "发货通知已发送",
+    "criteria": [
+      {
+        "indicator": "发货通知已发送",
+        "evidence": "系统已向用户发送包裹发货消息和物流单号"
+      },
+      {
+        "indicator": "使用规则已传达",
+        "evidence": "用户已收到不可私自使用的警告"
+      }
+    ]
+  },
+  {
+    "id": "MILE_LOGI_PACKAGE_DELIVERED",
+    "description": "包裹已送达",
+    "criteria": [
+      {
+        "indicator": "用户确认收货",
+        "evidence": "用户明确表示已收到包裹或发送了产品照片"
+      },
+      {
+        "indicator": "物流完成",
+        "evidence": "物流系统显示已签收"
+      }
+    ]
+  },
+  {
+    "id": "MILE_RETENTION_PHOTO_RECEIVED",
+    "description": "用户已发送产品照片",
+    "criteria": [
+      {
+        "indicator": "系统请求产品照片",
+        "evidence": "用户发送了产品照片"
+      }
+    ]
+  },
+  {
+    "id": "MILE_RETENTION_USAGE_GUIDED",
+    "description": "使用指导已提供",
+    "criteria": [
+      {
+        "indicator": "个性化使用协议已传达",
+        "evidence": "系统已向用户发送详细的使用指导"
+      },
+      {
+        "indicator": "用户理解使用方法",
+        "evidence": "用户确认理解或开始按指导使用"
+      }
+    ]
+  },
+  {
+    "id": "MILE_SUPPORT_OBJECTION_OVERCOME",
+    "description": "用户的顾虑已得到解答",
+    "criteria": [
+      {
+        "indicator": "用户提出了具体顾虑（如价格、效果、副作用、信任）",
+        "evidence": "用户在收到异议处理后，回复表示理解、同意或继续流程的信号"
+      }
+    ]
+  },
+  {
+    "id": "MILE_SUPPORT_CONVERSATION_CLOSED",
+    "description": "对话已礼貌关闭",
+    "criteria": [
+      {
+        "indicator": "用户发送告别或终止语言",
+        "evidence": "用户消息包含'谢谢'/'再见'等告别用语"
+      },
+      {
+        "indicator": "无未完成的推进目标",
+        "evidence": "当前阶段没有待完成的核心里程碑"
+      }
+    ]
+  },
+  {
+    "id": "MILE_DIAG_GOAL_COLLECTED",
+    "description": "用户已提供理想尺寸目标",
+    "criteria": [
+      {
+        "indicator": "系统询问用户理想尺寸目标",
+        "evidence": "用户回复包含具体的尺寸数字或目标描述"
+      }
+    ]
+  },
+  {
+    "id": "MILE_VALUE_UNDERSTANDING_CONFIRMED",
+    "description": "用户已确认理解方法论和产品",
+    "criteria": [
+      {
+        "indicator": "系统询问用户是否理解",
+        "evidence": "用户回复确认理解（如'明白'、'理解了'、'可以'）"
+      }
+    ]
+  },
+  {
+    "id": "MILE_LOGI_ORDER_CONFIRMED",
+    "description": "订单信息已确认",
+    "criteria": [
+      {
+        "indicator": "系统确认订单信息（方案+地址）",
+        "evidence": "对话历史中包含订单确认消息"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PAYMENT_USAGE_REMINDER_SENT",
+    "description": "使用提醒已发送",
+    "criteria": [
+      {
+        "indicator": "系统已提醒用户收到药后联系指导使用",
+        "evidence": "对话历史中包含使用提醒消息"
+      }
+    ]
+  },
+  {
+    "id": "MILE_PAYMENT_TRACKING_SENT",
+    "description": "物流单号已发送",
+    "criteria": [
+      {
+        "indicator": "系统已发送物流单号和查询方式",
+        "evidence": "对话历史中包含物流单号和查询链接"
+      }
+    ]
+  },
+  {
+    "id": "MILE_NURTURE_POST_ORDER_CARE_SENT",
+    "description": "下单后关怀已发送",
+    "criteria": [
+      {
+        "indicator": "系统已发送注意事项和关怀消息",
+        "evidence": "对话历史中包含饮食建议、睡眠提醒等关怀内容"
+      }
+    ]
+  },
+  {
+    "id": "MILE_RETENTION_PAYMENT_COMPLETED",
+    "description": "货到付款已完成",
+    "criteria": [
+      {
+        "indicator": "用户确认已付款",
+        "evidence": "用户发送了付款凭证或确认已付款"
+      }
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "total_mmids": 8,
+  "copied_files": 8,
+  "mmid_list": [
+    "I_YW_XG_02",
+    "I_DD_XG_01",
+    "I_YW_FK_01",
+    "I_CP_IMG_02",
+    "I_CP_RZ_02",
+    "I_CP_YC_02",
+    "I_YS_RZ_03",
+    "I_YW_FK_02"
+  ],
+  "files": [
+    "I_YS_RZ_03.png",
+    "I_YW_FK_01.png",
+    "I_YW_FK_02.png",
+    "I_DD_XG_01.png",
+    "I_CP_RZ_02.jpg",
+    "I_CP_IMG_02.jpg",
+    "I_CP_YC_02.png",
+    "I_YW_XG_02.jpg"
+  ]
+}

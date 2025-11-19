@@ -1,1 +1,197 @@
-{"products":["Enterprise Suite","Edge Agent"],"services":["Onboarding","SLA 99.9%"],"value_props":["缩短评估周期","合规与可观测性"]}
+{
+  "card_id": "card2_products_services",
+  "card_name": "产品服务卡片",
+  "description": "定义方案信息、卖点呈现、优惠策略",
+  "parameters": [
+    {
+      "key": "offering_1_name",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "方案1：强效治疗套餐",
+      "description": "方案1名称 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_1_price",
+      "card": "card_products_services",
+      "type": "number",
+      "source": "static",
+      "value": 3280,
+      "description": "方案1价格 (number) - 用于逻辑判断和计算",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_1_price_text",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "3280比索",
+      "description": "方案1价格话术 (text) - 用于对话表达",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_1_duration",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "30天疗程",
+      "description": "方案1疗程时长 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_1_effects",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "修复阴茎海绵体，硬度增加4-5倍，精子浓度加倍，延长时间45~60分钟，阴茎增大至25cm以上",
+      "description": "方案1预期效果 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_1_guarantee",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "100%保证有效，无效退款",
+      "description": "方案1保证承诺 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_2_name",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "方案2：快速治疗套餐",
+      "description": "方案2名称 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_2_price",
+      "card": "card_products_services",
+      "type": "number",
+      "source": "static",
+      "value": 2680,
+      "description": "方案2价格 (number) - 用于逻辑判断和计算",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_2_price_text",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "2680比索",
+      "description": "方案2价格话术 (text) - 用于对话表达",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_2_duration",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "20天疗程",
+      "description": "方案2疗程时长 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_2_effects",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "降低龟头敏感性，延长时间30-40分钟，硬度增加2-3倍，阴茎增大至20cm以上",
+      "description": "方案2预期效果 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "offering_2_guarantee",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "100%保证有效，无效退款",
+      "description": "方案2保证承诺 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "selling_point_1",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "纯天然植物提取，无任何副作用，无依赖性",
+      "description": "核心卖点1 - 完整话术片段（高频修改）",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "selling_point_2",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "使用当天就能感受到阴茎充满战斗力，性爱时间明显增加",
+      "description": "核心卖点2 - 完整话术片段（高频修改）",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "selling_point_3",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "效果是终生的，修复后不需要再使用其他产品",
+      "description": "核心卖点3 - 完整话术片段（高频修改）",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "treatment_methodology",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "激活阶段：调节内分泌系统，增强雄性激素和睾酮激素。修复阶段：利用干细胞技术刺激海绵体细胞再生，增加阴茎容量，从而增加长度和直径",
+      "description": "治疗方法论 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "certification_details",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "产品经过世界各地医生在医学实验室测试，已通过FDA、SGS检测认证，证明采用完全天然配方，对健康安全",
+      "description": "认证详情 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "price_daily_breakdown",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "每天不到100比索",
+      "description": "价格日均分解 - 完整话术片段（用于价值重构）",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "value_reframe_statement",
+      "card": "card_products_services",
+      "type": "text",
+      "source": "static",
+      "value": "这不是花费，而是对您健康和幸福的投资，让您受益一生",
+      "description": "价值重构话术 - 完整话术片段（高频修改）",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    }
+  ]
+}

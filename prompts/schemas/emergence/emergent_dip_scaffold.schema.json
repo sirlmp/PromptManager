@@ -1,5 +1,61 @@
 {
-  "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Emergent DIP Scaffold Schema",
-  "description": "涌现 DIP 脚手架的 JSON Schema"
+  "description": "涌现 DIP 脚手架",
+  "properties": {
+    "dip_id": {
+      "description": "DIP ID，格式: EMG_<Context>_<Action>",
+      "title": "Dip Id",
+      "type": "string"
+    },
+    "is_emergent": {
+      "default": true,
+      "description": "标记为涌现产物",
+      "title": "Is Emergent",
+      "type": "boolean"
+    },
+    "holistic_objective": {
+      "description": "明确单一目的",
+      "title": "Holistic Objective",
+      "type": "string"
+    },
+    "core_concepts_to_convey": {
+      "description": "必须传达的骨干要点",
+      "items": {
+        "type": "string"
+      },
+      "title": "Core Concepts To Convey",
+      "type": "array"
+    },
+    "key_phrases_to_include": {
+      "description": "高精度关键词",
+      "items": {
+        "type": "string"
+      },
+      "title": "Key Phrases To Include",
+      "type": "array"
+    },
+    "mandatory_elements": {
+      "additionalProperties": true,
+      "description": "强制结构（question/call_to_action 等）",
+      "title": "Mandatory Elements",
+      "type": "object"
+    },
+    "tone_ids": {
+      "description": "从 Tone_Palette 选取的声调组合",
+      "items": {
+        "type": "string"
+      },
+      "title": "Tone Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "dip_id",
+    "holistic_objective",
+    "core_concepts_to_convey",
+    "key_phrases_to_include",
+    "mandatory_elements",
+    "tone_ids"
+  ],
+  "title": "EmergentDIPScaffold",
+  "type": "object"
 }

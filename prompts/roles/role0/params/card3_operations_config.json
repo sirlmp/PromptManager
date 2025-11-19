@@ -1,1 +1,137 @@
-{"guardrails":["不夸大SLA","不提前给价"],"forbidden":["虚假承诺"],"approval_levels":["AM","Legal","VP"]}
+{
+  "card_id": "card3_operations_config",
+  "card_name": "市场配置卡片",
+  "description": "定义营业时间、物流方式、收款方式等运营配置",
+  "parameters": [
+    {
+      "key": "business_hours_weekday",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "周一至周五 9:00-18:00",
+      "description": "工作日营业时间 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "business_hours_weekend",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "周六周日 10:00-16:00",
+      "description": "周末营业时间 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "shipping_duration",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "3-5 个工作日送达",
+      "description": "配送时效 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "shipping_zones",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "全国配送，偏远地区可能需要额外时间",
+      "description": "配送区域 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "shipping_daily_evidence",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "每日准备和发送超过50个包裹",
+      "description": "每日发货证据 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "payment_methods",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "OXXO、SPEI、Tarjeta de crédito/débito",
+      "description": "支付方式 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "payment_link_validity",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "24小时内有效",
+      "description": "支付链接有效期 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "payment_legal_protection",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "受墨西哥法律保护，提供退款保证",
+      "description": "支付法律保障 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "payment_auto_confirmation",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "系统会自动确认支付，无需手动通知",
+      "description": "支付自动确认机制 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "contact_whatsapp",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "+52 1234567890",
+      "description": "WhatsApp 联系方式 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "usage_protocol_rule_1",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "收到产品后立即联系医生，不可自行服用",
+      "description": "使用规则1 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "usage_protocol_rule_2",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "严格按照医生指导的个性化方案使用",
+      "description": "使用规则2 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    },
+    {
+      "key": "closure_blessing",
+      "card": "card_operations_config",
+      "type": "text",
+      "source": "static",
+      "value": "De acuerdo. Que Dios te bendiga",
+      "description": "礼貌收尾祝福 - 完整话术片段",
+      "visible_by": ["b_end_user"],
+      "editable_by": ["b_end_user"]
+    }
+  ]
+}

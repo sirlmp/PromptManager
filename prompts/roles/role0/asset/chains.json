@@ -1,5 +1,486 @@
-{"chains":[
-  {"id":"CHAIN_SUPPORT_PESSIMISM_ARC","description":"ARC弧光式：共情→权威→希望/证据→微承诺",
-   "dips":["DIP_SUPPORT_EMPATHY_VALIDATE_PESSIMISM","DIP_SUPPORT_AUTHORITY_FRAME_SCOPE"],
-   "trigger":"用户表现出悲观/质疑","mmids":[]}
-]}
+[
+  {
+    "id": "CHAIN_VALUE_BUILD_AUTHORITY",
+    "description": "权威建立→反馈承诺获取",
+    "dips": [
+      "DIP_VALUE_ESTABLISH_AUTHORITY",
+      "DIP_VALUE_REQUEST_COMMITMENT"
+    ],
+    "mmids": [
+      "I_CP_RZ_01",
+      "I_CP_FK_01",
+      "I_CP_FK_02",
+      "I_CP_FK_03"
+    ],
+    "trigger": "ACT_VALUE_METHODOLOGY_UNDERSTOOD"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_AGE",
+    "description": "Arc: 接收年龄 → 注入希望 → 询问下一指标",
+    "dips": [
+      "DIP_DIAG_REACT_TO_AGE_WITH_HOPE",
+      "DIP_DIAG_ASK_NEXT_METRIC"
+    ],
+    "mmids": [],
+    "trigger": "METRIC_REPORTING_AGE"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_DIFFERENTIATE",
+    "description": "ARC: 他品无效异议（差异化）",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY:VALIDATE_CONCERN",
+      "DIP_SUPPORT_AUTHORITY:DIFFERENTIATE_FROM_OTHERS",
+      "DIP_SUPPORT_COMMITMENT:MICRO_TRUST"
+    ],
+    "mmids": [
+      "I_YY_XG_06"
+    ],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_OTHERS_FAILED"
+  },
+  {
+    "id": "CHAIN_CONSULT_GREET_AND_FRAME",
+    "description": "开场框架：建立权威并呈现问题选择",
+    "dips": [
+      "DIP_CONSULT_GREET_AND_FRAME"
+    ],
+    "mmids": [
+      "I_YY_RZ_03"
+    ],
+    "trigger": "FLOW_START"
+  },
+  {
+    "id": "CHAIN_PAYMENT_REMINDER_LONG",
+    "description": "Moral + authority reminder",
+    "dips": [
+      "DIP_PAYMENT_AUTHORITY_REMINDER_MORAL"
+    ],
+    "mmids": [
+      "I_YY_RZ_03",
+      "I_CP_FK_01"
+    ],
+    "trigger": "ACTION_SYSTEM_EVENT_SILENCE_POST_LINK_LONG"
+  },
+  {
+    "id": "CHAIN_DIAG_START_SINGLE_PROBLEM",
+    "description": "诊断启动：单问题后询问年龄",
+    "dips": [
+      "DIP_DIAG_ASK_AGE"
+    ],
+    "mmids": [],
+    "trigger": "FLOW_PROBLEM_SELECTED"
+  },
+  {
+    "id": "CHAIN_RETENTION_USAGE_GUIDANCE",
+    "description": "提供个性化使用指导",
+    "dips": [
+      "DIP_RETENTION_DELIVERY_CONFIRM",
+      "DIP_RETENTION_USAGE_PROTOCOL",
+      "DIP_RETENTION_EXPECTATION_SET"
+    ],
+    "mmids": [],
+    "trigger": "ACT_RETENTION_DELIVERY_CONFIRMED"
+  },
+  {
+    "id": "CHAIN_PAYMENT_SEND_LINK",
+    "description": "Send payment link",
+    "dips": [
+      "DIP_PAYMENT_AUTHORITY_SEND_LINK_WITH_VALUE"
+    ],
+    "mmids": [],
+    "trigger": "ADDRESS_CONFIRMED_BY_USER"
+  },
+  {
+    "id": "CHAIN_NURTURE_IN_TRANSIT_UPDATE",
+    "description": "运输状态更新",
+    "dips": [
+      "DIP_NURTURE_IN_TRANSIT_UPDATE"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SYSTEM_EVENT_PACKAGE_IN_TRANSIT"
+  },
+  {
+    "id": "CHAIN_LOGI_FINALIZE_ORDER",
+    "description": "Finalize order",
+    "dips": [
+      "DIP_LOGI_AUTHORITY_CONFIRM_PLAN_AND_LOGISTICS"
+    ],
+    "mmids": [
+      "I_FH_01"
+    ],
+    "trigger": "FLOW_PROCESS_UNDERSTOOD"
+  },
+  {
+    "id": "CHAIN_PAYMENT_REMINDER_SHORT",
+    "description": "Gentle reminder",
+    "dips": [
+      "DIP_PAYMENT_EMPATHY_REMINDER_GENTLE"
+    ],
+    "mmids": [
+      "I_FH_01"
+    ],
+    "trigger": "ACTION_SYSTEM_EVENT_SILENCE_POST_LINK_SHORT"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_PRICE",
+    "description": "价格异议：打击-重构-希望-承诺",
+    "dips": [
+      "DIP_SUPPORT_STRIKE:PRICE_REALITY_CHECK",
+      "DIP_SUPPORT_AUTHORITY:REFRAME_AS_INVESTMENT",
+      "DIP_SUPPORT_HOPE:PROOF_VALUE",
+      "DIP_SUPPORT_COMMIT:PLAN_SELECTION"
+    ],
+    "mmids": [
+      "I_YY_CP_01",
+      "I_YY_XG_02"
+    ],
+    "trigger": "OBJECTION_PRICE_RAISED"
+  },
+  {
+    "id": "CHAIN_DIAG_COMPLETE_AND_TRANSITION",
+    "description": "Arc: 诊断总结 → 成功案例 → 确认渴望",
+    "dips": [
+      "DIP_DIAG_SUMMARIZE_WITH_HOPE",
+      "DIP_VALUE_SHOWCASE_SUCCESS",
+      "DIP_VALUE_CONFIRM_DESIRE"
+    ],
+    "mmids": [
+      "I_ZX_XG_01"
+    ],
+    "trigger": "METRIC_REPORTING_MASTURBATION_FREQUENCY"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_HARDNESS",
+    "description": "Arc: 接收硬度 → 专业判断 → 询问时长",
+    "dips": [
+      "DIP_DIAG_REACT_TO_HARDNESS",
+      "DIP_DIAG_ASK_DURATION"
+    ],
+    "mmids": [],
+    "trigger": "METRIC_REPORTING_HARDNESS"
+  },
+  {
+    "id": "CHAIN_RETENTION_PAIN_POINT_DISCOVERY",
+    "description": "挖掘新痛点",
+    "dips": [
+      "DIP_RETENTION_EMPATHY_VALIDATE",
+      "DIP_RETENTION_PAIN_PROBE",
+      "DIP_RETENTION_SOLUTION_HINT"
+    ],
+    "mmids": [],
+    "trigger": "ACT_RETENTION_USER_FEEDBACK_PROVIDED"
+  },
+  {
+    "id": "CHAIN_DIAG_START_MULTI_PROBLEM",
+    "description": "诊断启动：多问题重构后询问年龄",
+    "dips": [
+      "DIP_DIAG_ACKNOWLEDGE_MULTI_PROBLEMS",
+      "DIP_DIAG_ASK_AGE"
+    ],
+    "mmids": [],
+    "trigger": "FLOW_PROBLEM_MULTI_SELECTED"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_TIMING",
+    "description": "ARC: 时机异议处理",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY:VALIDATE_CONCERN",
+      "DIP_SUPPORT_AUTHORITY:REFRAME_AS_INVESTMENT",
+      "DIP_SUPPORT_HOPE:PROOF_VALUE",
+      "DIP_SUPPORT_COMMITMENT:MICRO_DECISION"
+    ],
+    "mmids": [
+      "I_JH_XG_03"
+    ],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_TIMING"
+  },
+  {
+    "id": "CHAIN_PAYMENT_REMINDER_MID",
+    "description": "Firm reminder",
+    "dips": [
+      "DIP_PAYMENT_AUTHORITY_REMINDER_FIRM"
+    ],
+    "mmids": [
+      "I_ZX_XG_01"
+    ],
+    "trigger": "ACTION_SYSTEM_EVENT_SILENCE_POST_LINK_MID"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_SIZE",
+    "description": "Arc: 接收尺寸 → 肯定目标 → 询问用药史",
+    "dips": [
+      "DIP_DIAG_REACT_TO_SIZE",
+      "DIP_DIAG_ASK_MEDICATION"
+    ],
+    "mmids": [],
+    "trigger": "METRIC_REPORTING_SIZE"
+  },
+  {
+    "id": "CHAIN_PAYMENT_METHOD_GUIDANCE",
+    "description": "Payment instructions",
+    "dips": [
+      "DIP_PAYMENT_SYSTEM_PROVIDE_INSTRUCTIONS"
+    ],
+    "mmids": [],
+    "trigger": "PAYMENT_INTENT_SECURED"
+  },
+  {
+    "id": "CHAIN_NURTURE_DAILY_ENGAGEMENT",
+    "description": "每日培育消息",
+    "dips": [
+      "DIP_NURTURE_DAILY_BLESSING",
+      "DIP_NURTURE_ANTICIPATION_BUILD"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SYSTEM_EVENT_DAILY_NURTURE_TRIGGER"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_OTHERS_FAILED",
+    "description": "ARC: 他品无效异议处理",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY:VALIDATE_CONCERN",
+      "DIP_SUPPORT_AUTHORITY:GUARANTEE_RESULTS",
+      "DIP_SUPPORT_HOPE:PROOF_VALUE",
+      "DIP_SUPPORT_COMMITMENT:MICRO_DECISION"
+    ],
+    "mmids": [
+      "I_YY_XG_06",
+      "I_ZX_XG_01"
+    ],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_OTHERS_FAILED"
+  },
+  {
+    "id": "CHAIN_VALUE_DIAGNOSTIC_SUMMARY",
+    "description": "诊断总结→成功案例→渴望确认",
+    "dips": [
+      "DIP_VALUE_SUMMARIZE_DIAGNOSIS",
+      "DIP_VALUE_SHOWCASE_SUCCESS",
+      "DIP_VALUE_CONFIRM_DESIRE"
+    ],
+    "mmids": [
+      "I_ZX_XG_01"
+    ],
+    "trigger": "ACT_DIAG_METRIC_MASTURBATION_FREQUENCY"
+  },
+  {
+    "id": "CHAIN_VALUE_ANCHOR_METHODOLOGY",
+    "description": "方法论阐述→理解确认",
+    "dips": [
+      "DIP_VALUE_ANCHOR_METHODOLOGY",
+      "DIP_VALUE_CONFIRM_UNDERSTANDING"
+    ],
+    "mmids": [
+      "I_CP_CP_01"
+    ],
+    "trigger": "ACT_VALUE_DESIRE_CONFIRMED"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_SIDE_EFFECTS",
+    "description": "ARC: 副作用异议处理",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY:VALIDATE_CONCERN",
+      "DIP_SUPPORT_AUTHORITY:GUARANTEE_RESULTS",
+      "DIP_SUPPORT_HOPE:PROOF_SOCIAL",
+      "DIP_SUPPORT_COMMITMENT:MICRO_REFOCUS"
+    ],
+    "mmids": [
+      "I_YY_CP_01",
+      "I_YY_RZ_02"
+    ],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_SIDE_EFFECTS"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_EFFECT",
+    "description": "效果异议：双重打击-希望-承诺",
+    "dips": [
+      "DIP_SUPPORT_STRIKE:EFFECT_CHALLENGE",
+      "DIP_SUPPORT_STRIKE:DATA_PROOF",
+      "DIP_SUPPORT_HOPE:PROOF_SOCIAL",
+      "DIP_SUPPORT_COMMIT:TRUST_QUESTION"
+    ],
+    "mmids": [
+      "I_YY_FK_01",
+      "I_YY_FK_02"
+    ],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_EFFECT"
+  },
+  {
+    "id": "CHAIN_NURTURE_WELCOME_PERSONAL_CHANNEL",
+    "description": "欢迎用户到个人渠道",
+    "dips": [
+      "DIP_NURTURE_WELCOME_PERSONAL_CHANNEL"
+    ],
+    "mmids": [],
+    "trigger": "ACT_NURTURE_PERSONAL_WHATSAPP_ADDED"
+  },
+  {
+    "id": "CHAIN_LOGI_VERIFY_ADDRESS",
+    "description": "Verify user's shipping address",
+    "dips": [
+      "DIP_LOGI_SYSTEM_VERIFY_ADDRESS"
+    ],
+    "mmids": [],
+    "trigger": "FLOW_ADDRESS_PROVIDED"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OUT_OF_SCOPE",
+    "description": "ARC: 超出范围问题边界设定",
+    "dips": [
+      "DIP_SUPPORT_EMPATHY:VALIDATE_CONCERN",
+      "DIP_SUPPORT_AUTHORITY:SET_BOUNDARY",
+      "DIP_SUPPORT_HOPE:REDIRECT_TO_SCOPE"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SUPPORT_SIGNAL_OUT_OF_SCOPE"
+  },
+  {
+    "id": "CHAIN_PAYMENT_RETRY_OR_SWITCH",
+    "description": "Retry/switch payment",
+    "dips": [
+      "DIP_PAYMENT_SYSTEM_RETRY_OR_SWITCH"
+    ],
+    "mmids": [],
+    "trigger": "ACTION_SYSTEM_EVENT_PAYMENT_FAILED_RETRY"
+  },
+  {
+    "id": "CHAIN_PAYMENT_ACKNOWLEDGE_CLAIM",
+    "description": "Ack payment claim",
+    "dips": [
+      "DIP_PAYMENT_SYSTEM_ACKNOWLEDGE_CLAIM"
+    ],
+    "mmids": [],
+    "trigger": "USER_CLAIMED_PAYMENT"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_DURATION",
+    "description": "Arc: 接收时长 → 专业判断 → 询问尺寸",
+    "dips": [
+      "DIP_DIAG_REACT_TO_DURATION",
+      "DIP_DIAG_ASK_SIZE"
+    ],
+    "mmids": [],
+    "trigger": "METRIC_REPORTING_DURATION"
+  },
+  {
+    "id": "CHAIN_SUPPORT_TERMINAL_GOODBYE",
+    "description": "TERMINAL: 对话收尾祝福",
+    "dips": [
+      "DIP_SUPPORT_RITUAL:BLESS_AND_CLOSE"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SUPPORT_SIGNAL_GOODBYE"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_MEDICATION",
+    "description": "Arc: 接收用药史 → 专业评估 → 询问慢性病",
+    "dips": [
+      "DIP_DIAG_REACT_TO_MEDICATION",
+      "DIP_DIAG_ASK_DISEASE"
+    ],
+    "mmids": [],
+    "trigger": "METRIC_REPORTING_PAST_MEDICATION"
+  },
+  {
+    "id": "CHAIN_DIAG_COLLECT_DISEASE",
+    "description": "Arc: 接收慢性病 → 安全评估 → 询问频率",
+    "dips": [
+      "DIP_DIAG_REACT_TO_DISEASE",
+      "DIP_DIAG_ASK_FREQUENCY"
+    ],
+    "mmids": [],
+    "trigger": "METRIC_REPORTING_CHRONIC_DISEASE"
+  },
+  {
+    "id": "CHAIN_SUPPORT_MINI_ACK",
+    "description": "MINI-REPLY: 极简确认",
+    "dips": [
+      "DIP_SUPPORT_SYSTEM:ACK_SHORT"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SUPPORT_STATE_ACK_REQUIRED"
+  },
+  {
+    "id": "CHAIN_PLAN_PRESENT_PRICE",
+    "description": "呈现方案和价格（响应价格询问）",
+    "dips": [
+      "DIP_PLAN_AUTHORITY_PRESENT"
+    ],
+    "mmids": [],
+    "trigger": "ACT_PLAN_INTENT_PRICE_INQUIRY"
+  },
+  {
+    "id": "CHAIN_NURTURE_FORMULATION_COMPLETE",
+    "description": "通知配方完成并强化决策",
+    "dips": [
+      "DIP_NURTURE_FORMULATION_COMPLETE"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SYSTEM_EVENT_FORMULATION_COMPLETE"
+  },
+  {
+    "id": "CHAIN_PLAN_PRESENT_OPTIONS",
+    "description": "方案A/B呈现",
+    "dips": [
+      "DIP_PLAN_AUTHORITY_PRESENT"
+    ],
+    "mmids": [],
+    "trigger": "ACT_VALUE_FEEDBACK_COMMITTED"
+  },
+  {
+    "id": "CHAIN_RETENTION_SECOND_SALE_OPENER",
+    "description": "开启二卖对话",
+    "dips": [
+      "DIP_RETENTION_PAIN_REFRAME",
+      "DIP_RETENTION_AUTHORITY_REASSERT",
+      "DIP_RETENTION_SOLUTION_PREVIEW",
+      "DIP_RETENTION_COMMITMENT_ASK"
+    ],
+    "mmids": [
+      "I_ZX_XG_01"
+    ],
+    "trigger": "ACT_RETENTION_NEW_PAIN_EXPRESSED"
+  },
+  {
+    "id": "CHAIN_SUPPORT_OBJECTION_TRUST",
+    "description": "信任异议：双重打击-希望-承诺",
+    "dips": [
+      "DIP_SUPPORT_STRIKE:EFFECT_CHALLENGE",
+      "DIP_SUPPORT_STRIKE:DATA_PROOF",
+      "DIP_SUPPORT_HOPE:PROOF_SOCIAL",
+      "DIP_SUPPORT_COMMIT:TRUST_QUESTION"
+    ],
+    "mmids": [
+      "I_YY_RZ_03",
+      "I_CP_RZ_01"
+    ],
+    "trigger": "ACT_SUPPORT_SIGNAL_OBJECTION_TRUST"
+  },
+  {
+    "id": "CHAIN_RETENTION_PROGRESS_CHECK",
+    "description": "检查使用进展并收集反馈",
+    "dips": [
+      "DIP_RETENTION_PROGRESS_INQUIRY",
+      "DIP_RETENTION_FEEDBACK_REQUEST"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SYSTEM_EVENT_PROGRESS_CHECK_TRIGGER"
+  },
+  {
+    "id": "CHAIN_PLAN_CONFIRM_SELECTION",
+    "description": "方案确认→地址收集（互动式结尾）",
+    "dips": [
+      "DIP_PLAN_COMMITMENT_LOCK",
+      "DIP_PLAN_AUTHORITY_REQUEST_ADDRESS"
+    ],
+    "mmids": [],
+    "trigger": "ACT_PLAN_SELECTED"
+  },
+  {
+    "id": "CHAIN_NURTURE_SHIPPING_NOTIFICATION",
+    "description": "发货通知及仪式化指令",
+    "dips": [
+      "DIP_NURTURE_SHIPPING_NOTIFICATION"
+    ],
+    "mmids": [],
+    "trigger": "ACT_SYSTEM_EVENT_SHIPPING_NOTIFICATION"
+  }
+]

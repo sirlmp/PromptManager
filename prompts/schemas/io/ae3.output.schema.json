@@ -1,0 +1,232 @@
+{
+  "$defs": {
+    "ContextInsight": {
+      "description": "情境洞察",
+      "properties": {
+        "context_package_id": {
+          "description": "情境包 ID",
+          "title": "Context Package Id",
+          "type": "string"
+        },
+        "user_emotional_state": {
+          "description": "用户情绪状态",
+          "title": "User Emotional State",
+          "type": "string"
+        },
+        "trust_indicator": {
+          "description": "信任度指标",
+          "enum": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "UNKNOWN"
+          ],
+          "title": "Trust Indicator",
+          "type": "string"
+        },
+        "urgency_indicator": {
+          "description": "紧迫度指标",
+          "enum": [
+            "NONE",
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "CRITICAL"
+          ],
+          "title": "Urgency Indicator",
+          "type": "string"
+        },
+        "confidence_score": {
+          "description": "情境判断置信度（0-1）",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "context_package_id",
+        "user_emotional_state",
+        "trust_indicator",
+        "urgency_indicator",
+        "confidence_score"
+      ],
+      "title": "ContextInsight",
+      "type": "object"
+    },
+    "KeyMetrics": {
+      "description": "关键指标",
+      "properties": {
+        "time_in_current_phase_hours": {
+          "description": "在当前 phase 停留的时间（小时）",
+          "title": "Time In Current Phase Hours",
+          "type": "integer"
+        },
+        "user_response_latency_trend": {
+          "description": "用户响应延迟趋势",
+          "enum": [
+            "IMPROVING",
+            "STABLE",
+            "WORSENING"
+          ],
+          "title": "User Response Latency Trend",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time_in_current_phase_hours",
+        "user_response_latency_trend"
+      ],
+      "title": "KeyMetrics",
+      "type": "object"
+    },
+    "MilestoneContext": {
+      "description": "里程碑上下文",
+      "properties": {
+        "last_achieved_milestone_id": {
+          "description": "最后达成的里程碑 ID",
+          "title": "Last Achieved Milestone Id",
+          "type": "string"
+        },
+        "time_since_last_milestone_hours": {
+          "description": "距离最后里程碑的时间（小时）",
+          "title": "Time Since Last Milestone Hours",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "last_achieved_milestone_id",
+        "time_since_last_milestone_hours"
+      ],
+      "title": "MilestoneContext",
+      "type": "object"
+    },
+    "ProcessGPS": {
+      "description": "流程定位",
+      "properties": {
+        "stage_id": {
+          "description": "当前生命周期阶段",
+          "title": "Stage Id",
+          "type": "string"
+        },
+        "phase_id": {
+          "description": "当前子阶段",
+          "title": "Phase Id",
+          "type": "string"
+        },
+        "milestone_context": {
+          "$ref": "#/$defs/MilestoneContext"
+        }
+      },
+      "required": [
+        "stage_id",
+        "phase_id",
+        "milestone_context"
+      ],
+      "title": "ProcessGPS",
+      "type": "object"
+    },
+    "SalesProcessSnapshot": {
+      "description": "销售流程快照",
+      "properties": {
+        "process_gps": {
+          "$ref": "#/$defs/ProcessGPS"
+        },
+        "state_assessment": {
+          "$ref": "#/$defs/StateAssessment"
+        },
+        "tactical_opportunities": {
+          "$ref": "#/$defs/TacticalOpportunities"
+        },
+        "context_insight": {
+          "$ref": "#/$defs/ContextInsight",
+          "description": "情境洞察（必填：包含情境包、情绪、信任度、紧迫度）"
+        }
+      },
+      "required": [
+        "process_gps",
+        "state_assessment",
+        "tactical_opportunities",
+        "context_insight"
+      ],
+      "title": "SalesProcessSnapshot",
+      "type": "object"
+    },
+    "StateAssessment": {
+      "description": "状态评估",
+      "properties": {
+        "current_state_summary": {
+          "description": "高度凝练的自然语言摘要",
+          "title": "Current State Summary",
+          "type": "string"
+        },
+        "state_tags": {
+          "description": "状态标签数组",
+          "items": {
+            "type": "string"
+          },
+          "title": "State Tags",
+          "type": "array"
+        },
+        "key_metrics": {
+          "$ref": "#/$defs/KeyMetrics"
+        }
+      },
+      "required": [
+        "current_state_summary",
+        "state_tags",
+        "key_metrics"
+      ],
+      "title": "StateAssessment",
+      "type": "object"
+    },
+    "TacticalOpportunities": {
+      "description": "战术机遇",
+      "properties": {
+        "recommended_campaigns": {
+          "description": "推荐的战役 ID 列表",
+          "items": {
+            "type": "string"
+          },
+          "title": "Recommended Campaigns",
+          "type": "array"
+        },
+        "next_logical_milestone": {
+          "description": "下一个逻辑里程碑",
+          "title": "Next Logical Milestone",
+          "type": "string"
+        },
+        "decision_support_notes_for_sc": {
+          "description": "为 SC 提供的决策支持注释",
+          "title": "Decision Support Notes For Sc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "recommended_campaigns",
+        "next_logical_milestone",
+        "decision_support_notes_for_sc"
+      ],
+      "title": "TacticalOpportunities",
+      "type": "object"
+    }
+  },
+  "description": "AE3 节点输出契约",
+  "properties": {
+    "ae3_sales_process_snapshot": {
+      "$ref": "#/$defs/SalesProcessSnapshot",
+      "description": "完整的销售流程快照"
+    },
+    "context_package_id": {
+      "description": "情境包 ID（顶层字段，供 DE 直接消费）",
+      "title": "Context Package Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "ae3_sales_process_snapshot",
+    "context_package_id"
+  ],
+  "title": "AE3Output",
+  "type": "object"
+}
